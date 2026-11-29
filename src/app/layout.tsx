@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     metadataBase: new URL('https://knowprashant.vercel.app'),
     title: 'Prashant Chataut',
     description:
-        'Prashant Chataut builds NEBians, Kairos, and Retra from Nepal. Apps, client work, and writing from Nepal.',
+        'Prashant Chataut builds NEBians, Kairos, Retra, Luminos, and Apex LLM from Nepal. Apps, client work, and writing from Nepal.',
     keywords: [
         'Prashant Chataut',
         'NEBians',
@@ -69,7 +69,7 @@ export default function RootLayout({
                 url: 'https://knowprashant.vercel.app',
                 name: 'Prashant Chataut',
                 description:
-                    'Prashant Chataut builds NEBians, Kairos, and Retra from Nepal.',
+                    'Prashant Chataut builds NEBians, Kairos, Retra, Luminos, and Apex LLM from Nepal.',
             },
             {
                 '@type': 'Person',
@@ -81,7 +81,7 @@ export default function RootLayout({
                     'https://instagram.com/prashantchataut_',
                 ],
                 jobTitle: 'Developer',
-                description: 'Builds NEBians, Kairos, and Retra from Nepal.',
+                description: 'Builds NEBians, Kairos, Retra, Luminos, and Apex LLM from Nepal.',
                 knowsAbout: [
                     'Mobile Development',
                     'Product Design',

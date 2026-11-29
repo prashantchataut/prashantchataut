@@ -5,9 +5,9 @@ import { firstLine, readingMinutes } from '@/lib/reading';
 
 export const metadata: Metadata = {
     title: 'Writing | Prashant Chataut',
-    description: 'A poem and a story by Prashant Chataut.',
+    description: 'A poem by Prashant Chataut.',
     alternates: { canonical: 'https://knowprashant.vercel.app/writes' },
-    openGraph: { title: 'Writing | Prashant Chataut', description: 'A poem and a story by Prashant Chataut.', url: 'https://knowprashant.vercel.app/writes', type: 'website' },
+    openGraph: { title: 'Writing | Prashant Chataut', description: 'A poem by Prashant Chataut.', url: 'https://knowprashant.vercel.app/writes', type: 'website' },
 };
 
 export default function WritesPage() {

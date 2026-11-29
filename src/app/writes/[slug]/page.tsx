@@ -73,13 +73,15 @@ export default async function WritePost({ params }: Props) {
             <div className="reading-end">
                 <div className="reading-end-mark" aria-hidden="true" />
                 <ShareBar title={post.title} path={`/writes/${post.slug}`} />
-                <Link href={`/writes/${next.slug}`} className={`next-piece writing-entry writing-entry-${next.theme}`}>
-                    <span className="next-piece-copy">
-                        <span>Next, a {next.kind.toLowerCase()}</span>
-                        <strong>{next.title}</strong>
-                        <em>{next.excerpt}</em>
-                    </span>
-                </Link>
+                {posts.length > 1 && (
+                    <Link href={`/writes/${next.slug}`} className={`next-piece writing-entry writing-entry-${next.theme}`}>
+                        <span className="next-piece-copy">
+                            <span>Next, a {next.kind.toLowerCase()}</span>
+                            <strong>{next.title}</strong>
+                            <em>{next.excerpt}</em>
+                        </span>
+                    </Link>
+                )}
             </div>
         </article>
     );

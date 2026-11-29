@@ -112,7 +112,7 @@ export const prody = {
 export const site = {
     title: "Prashant Chataut",
     description:
-        "Prashant Chataut builds NEBians, Kairos, and Retra, and writes from Nepal.",
+        "Prashant Chataut builds NEBians, Kairos, Retra, Luminos, and Apex LLM, and writes from Nepal.",
     url: "https://knowprashant.vercel.app",
     links: {
         github: "https://github.com/prashantchataut",

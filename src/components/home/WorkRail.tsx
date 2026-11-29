@@ -5,6 +5,8 @@ const ITEMS = [
     { id: 'nebians', name: 'NEBians', kind: 3, tone: 'iris' },
     { id: 'kairos', name: 'Kairos', kind: 1, tone: 'sun' },
     { id: 'retra', name: 'Retra', kind: 2, tone: 'rose' },
+    { id: 'luminos', name: 'Luminos', kind: 4, tone: 'sky' },
+    { id: 'apex', name: 'Apex', kind: 1, tone: 'slate' },
     { id: 'glamo', name: 'Glamo Nepal', kind: 0, tone: 'coral' },
 ] as const;
 

@@ -308,3 +308,46 @@
   .path::before { transform: none; }
   .project:hover .project-bloom[data-open="true"] .project-bloom-flower { transform: none; }
 }
+
+/* ---------- luminos and apex ---------- */
+.project-luminos .project-copy { background: #e1e8f5; }
+.project-apex .project-copy { background: #ebebe8; }
+.luminos-visual { background: #9fb4e6; }
+.apex-visual { background: #c9cbd3; }
+:root[data-theme="dark"] .project-luminos .project-copy { background: #28324a; }
+:root[data-theme="dark"] .project-apex .project-copy { background: #2b2d31; }
+:root[data-theme="dark"] .luminos-visual { background: #3b4f86; }
+:root[data-theme="dark"] .apex-visual { background: #4a4b56; }
+
+.shot-gallery { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; padding: 54px 20px 24px; }
+.shot-gallery .gallery-controls { position: relative; z-index: 2; }
+.shot-window {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  margin: auto 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1220;
+  box-shadow: 0 22px 40px #0b1a3a47, 0 0 0 1px #0b1a3a33;
+  translate: calc(var(--tx, 0) * 8px) calc(var(--ty, 0) * 6px);
+  transition: translate 0.35s ease-out;
+}
+.shot-window-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #151b2e; }
+.shot-window-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a4361; }
+.shot-window-bar span { margin-left: 8px; font: 600 10px var(--font-sans), sans-serif; color: #9aa6c8; letter-spacing: 0.04em; }
+.shot-window img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 875; background: #0d1220; animation: shot-in 0.35s ease-out; }
+.shot-gallery-phone .shot-phone { margin: auto 0; }
+.shot-gallery-phone .shot-phone img { animation: shot-in 0.35s ease-out; background: #0b0b0d; }
+.apex-visual .gallery-phone { border-color: #17181c; background: #0b0b0d; height: 360px; }
+@keyframes shot-in { from { opacity: 0; } to { opacity: 1; } }
+.shot-gallery .gallery-controls button:focus-visible { outline-color: var(--ink); }
+@media (max-width: 700px) {
+  .project-luminos .project-visual { order: 2; }
+  .shot-gallery { min-height: 390px; }
+  .apex-visual .gallery-phone { height: 290px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-window { transition: none; }
+  .shot-window img, .shot-gallery-phone .shot-phone img { animation: none; }
+}

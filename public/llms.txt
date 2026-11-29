@@ -6,7 +6,8 @@ Prashant builds apps and writes from Nepal.
 - [NEBians](https://nebians.consica.com.np/): Study resources and conversations for students and teachers.
 - [Kairos](https://github.com/prashantchataut/Kairos): Words, thoughts, affirmations, and letters to a future self.
 - [Retra](https://github.com/prashantchataut/Retra): An Android Game Boy Advance emulator with its own engine, patcher, and original game.
+- [Luminos](https://prashantchataut.github.io/Luminos/): A light Minecraft launcher with a built-in performance stack and a first-party Fabric client, written in Rust.
+- [Apex LLM](https://prashantchataut.github.io/apex-llm-android/): Private AI on Android. Offline GGUF models, PDF and math studio, PowerPoint export and voice, with a Rust core.
 
 ## Writing
 - [Grace](https://knowprashant.vercel.app/writes/grace): A poem.
-- [Where the first idea led](https://knowprashant.vercel.app/writes/where-the-first-idea-led): The story of the projects.

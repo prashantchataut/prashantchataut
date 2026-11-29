@@ -11,7 +11,7 @@ const nextConfig = {
         ],
     },
     async redirects() {
-        return ['honestly-blogs-are-boring', 'software-should-shut-up', 'building-nebians'].map(slug => ({ source: `/writes/${slug}`, destination: '/writes', permanent: true }));
+        return ['honestly-blogs-are-boring', 'software-should-shut-up', 'building-nebians', 'where-the-first-idea-led'].map(slug => ({ source: `/writes/${slug}`, destination: '/writes', permanent: true }));
     },
     async headers() {
         return [
