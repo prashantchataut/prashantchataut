@@ -31,18 +31,19 @@ def stack(path, name):
     colour, alpha = frame(path, name); over = colour * alpha + rgb(FIELD[name]) * (1 - alpha)
     return np.concatenate([over, np.repeat(alpha * 255, 3, axis=2)]).round().astype(np.uint8)
 
-for name in sys.argv[1:]:
-    paths = sorted((FRAMES / name).glob('*.png')); fps, late, early, back = TIMING[name]
-    order = [0] * round(early * fps) + list(range(len(paths)))
-    if back: order += [len(paths) - 1] * round(late * fps) + list(range(len(paths) - 2, 0, -1))
-    elif not early: order = order * 3
-    shots = [stack(p, name) for p in paths]; h, w = shots[0].shape[:2]
-    out = SITE / 'public/film'; out.mkdir(exist_ok=True)
-    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-',
-        '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'animation', '-crf', '23', '-g', '120',
-        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', str(out / f'{name}.mp4')], stdin=subprocess.PIPE)
-    for i in order: ff.stdin.write(shots[i].tobytes())
-    ff.stdin.close(); assert ff.wait() == 0
-    colour, alpha = frame(paths[STILL[name]], name)
-    Image.fromarray(np.concatenate([colour, alpha * 255], axis=2).round().astype(np.uint8), 'RGBA').save(out / f'{name}.webp', quality=82, method=6)
-    print(name, len(order), 'frames', (out / f'{name}.mp4').stat().st_size // 1024, 'KB', (out / f'{name}.webp').stat().st_size // 1024, 'KB still')
+if __name__ == '__main__':
+    for name in sys.argv[1:]:
+        paths = sorted((FRAMES / name).glob('*.png')); fps, late, early, back = TIMING[name]
+        order = [0] * round(early * fps) + list(range(len(paths)))
+        if back: order += [len(paths) - 1] * round(late * fps) + list(range(len(paths) - 2, 0, -1))
+        elif not early: order = order * 3
+        shots = [stack(p, name) for p in paths]; h, w = shots[0].shape[:2]
+        out = SITE / 'public/film'; out.mkdir(exist_ok=True)
+        ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-',
+            '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'animation', '-crf', '23', '-g', '120',
+            '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', str(out / f'{name}.mp4')], stdin=subprocess.PIPE)
+        for i in order: ff.stdin.write(shots[i].tobytes())
+        ff.stdin.close(); assert ff.wait() == 0
+        colour, alpha = frame(paths[STILL[name]], name)
+        Image.fromarray(np.concatenate([colour, alpha * 255], axis=2).round().astype(np.uint8), 'RGBA').save(out / f'{name}.webp', quality=82, method=6)
+        print(name, len(order), 'frames', (out / f'{name}.mp4').stat().st_size // 1024, 'KB', (out / f'{name}.webp').stat().st_size // 1024, 'KB still')

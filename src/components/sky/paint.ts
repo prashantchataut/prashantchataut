@@ -36,7 +36,7 @@ float smoke(sampler2D ink, vec2 px, vec2 j, float rough, float gone){
   vec2 air = vec2(n(px/70.+vec2(uTime*.10,3.)), n(px/70.+vec2(9.,uTime*.08)))-.5;
   vec2 q = px + air*(11.+gone*120.) + j*(3.5+gone*200.) + vec2(-gone*gone*60., gone*gone*18.);
   float d = texture2D(ink, q/uSize).a;
-  return smoothstep(rough*.14+.22+gone*.62, rough*.14+.62+gone*.62, d);
+  return smoothstep(rough*.30+.15+gone*.62, rough*.30+.55+gone*.62, d);
 }
 
 float seg(vec2 p, vec2 a, vec2 b, float r0, float r1){
@@ -83,7 +83,7 @@ void main(){
 
   /* Paper comes up through the paint at the bottom. */
   float paper = smoothstep(.80,.985, px.y/uSize.y);
-  col = mix(col, vec3(1.), smoothstep(r.w*.7, r.w*.7+.3, paper));
+  col = mix(col, vec3(1.), paper);
   col += (r.w-.5)*.03*(1.-paper);
   gl_FragColor = vec4(col, 1.);
 }`;

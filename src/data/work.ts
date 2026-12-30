@@ -33,7 +33,7 @@ export const work: Work[] = [
     {
         id: 'apex',
         name: 'Apex LLM',
-        about: 'Runs language models on an Android phone, even in airplane mode. Ask for a PDF or a slide deck and you get the file. The part that runs the models is written in Rust.',
+        about: 'Runs language models on an Android phone, even in airplane mode. Ask for a PDF or a slide deck and you get the file. The part that runs the models is Rust.',
         links: [
             { label: 'Website', href: 'https://prashantchataut.github.io/apex-llm-android/' },
             { label: 'Download', href: 'https://github.com/prashantchataut/apex-llm-android/releases/latest' },
