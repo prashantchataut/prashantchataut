@@ -123,7 +123,7 @@ h2:focus:not(:focus-visible) { outline: none; }
 }
 
 .poem p { margin-top: 26px; font-size: 1.125rem; }
-.poem a { display: inline-block; padding: 10px 0; }
+.poem a { padding: 10px 0; }
 
 .foot {
     position: relative;
@@ -177,7 +177,7 @@ h2:focus:not(:focus-visible) { outline: none; }
     .top { justify-content: flex-start; gap: 24px; padding-block: 8px; }
     .poem { grid-template-columns: 1fr; row-gap: 20px; }
     .poem > div:first-child { width: 72%; margin: 0 auto; }
-    .foot > div:first-child { width: 1040px; }
+    .foot > div:first-child { width: 1440px; }
     .foot address { gap: 0 22px; }
     .foot a:last-of-type { margin-left: 0; }
 }

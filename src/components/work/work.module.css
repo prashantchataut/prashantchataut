@@ -98,7 +98,7 @@
 
 /* Two up, picture first. */
 .project[data-name='retra'],
-.project[data-name='nebians'] { padding-top: 0; }
+.project[data-name='nebians'] { justify-content: flex-start; padding-top: 0; }
 .project[data-name='retra'] .film,
 .project[data-name='nebians'] .film { width: min(100%, 680px); margin: 0 auto; }
 
@@ -106,6 +106,7 @@
     .project[data-name] {
         grid-column: 1 / -1;
         display: flex;
+        align-items: stretch;
         padding-block: 44px 40px;
     }
     .project[data-name] .film { order: 1; width: auto; margin: 12px calc(var(--edge) * -0.6) 0; }
