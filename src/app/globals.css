@@ -111,6 +111,7 @@ h2:focus:not(:focus-visible) { outline: none; }
     column-gap: clamp(24px, 5vw, 80px);
 }
 
+.poem > div:first-child { mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent); }
 .poem > div:last-child { container-type: inline-size; }
 
 /* Sized to its column so the poem keeps its own line breaks. */

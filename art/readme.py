@@ -9,8 +9,8 @@ W, H = 1200, 440
 CREAM, INK = '#fffaf0', '#1c1d26'
 # The name, and where the film goes: its width, then its left and top corner.
 SCENES = dict(
-    glyph=('Glyph OCR', 800, 420, 8), kairos=('Kairos', 540, 600, -34), apex=('Apex LLM', 470, 690, -14), luminos=('Luminos', 700, 510, 0),
-    retra=('Retra', 490, 670, -36), nebians=('NEBians', 480, 680, -26), glamo=('Glamo Nepal', 510, 690, 2))
+    glyph=('Glyph OCR', 780, 420, -92), kairos=('Kairos', 540, 600, -34), apex=('Apex LLM', 470, 690, -14), luminos=('Luminos', 700, 510, 0),
+    retra=('Retra', 446, 690, -4), nebians=('NEBians', 480, 680, -26), glamo=('Glamo Nepal', 510, 690, 2))
 font = ImageFont.truetype('/tmp/art/fonts/print.ttf', 128)
 font.set_variation_by_axes([{b'Optical Size': 72, b'Weight': 420}[a['name']] for a in font.get_variation_axes()])
 

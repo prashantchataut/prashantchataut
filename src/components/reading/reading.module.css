@@ -57,6 +57,7 @@
 .window > div {
     aspect-ratio: 4 / 5;
     width: min(100%, 74svh);
+    mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
 }
 
 .words { font-family: var(--serif); }
