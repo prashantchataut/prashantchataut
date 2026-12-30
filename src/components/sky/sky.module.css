@@ -1,0 +1,151 @@
+.canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100lvh;
+    background: linear-gradient(#19519c, #b0d7e6 80%, #b9bc5f 88%);
+}
+
+.hero {
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    cursor: crosshair;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sky[data-armed='true'] {
+    touch-action: none;
+}
+
+.plane {
+    position: absolute;
+    top: -20px;
+    left: -24px;
+    width: 48px;
+    height: 40px;
+    pointer-events: none;
+    transform: translate3d(-80px, 0, 0);
+    will-change: transform;
+}
+
+.who {
+    position: absolute;
+    top: 28px;
+    left: var(--edge);
+    width: max-content;
+    font-size: clamp(1.375rem, 0.9rem + 1.25vw, 2rem);
+    line-height: 1.22;
+    pointer-events: none;
+}
+
+.nav {
+    position: absolute;
+    top: 22px;
+    right: calc(var(--edge) - 12px);
+    display: flex;
+}
+
+.nav a {
+    padding: 10px 12px;
+    font-size: 1.125rem;
+    line-height: 24px;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.read {
+    position: absolute;
+    translate: -50% -52%;
+    line-height: 1.1;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: condense 900ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes condense {
+    from { opacity: 0; filter: blur(14px); letter-spacing: 0.08em; }
+}
+
+.invite {
+    position: absolute;
+    left: var(--edge);
+    bottom: 26%;
+    display: grid;
+    max-width: 34ch;
+    font-size: 1.1875rem;
+    line-height: 1.4;
+    color: #10243b;
+    pointer-events: none;
+}
+
+.invite p {
+    grid-area: 1 / 1;
+    transition: opacity 200ms;
+}
+
+.invite p[data-hidden='true'] {
+    opacity: 0;
+}
+
+.invite button {
+    display: none;
+}
+
+.spoken {
+    position: absolute;
+    clip-path: inset(50%);
+}
+
+@media (pointer: coarse) {
+    .invite button {
+        display: block;
+        justify-self: start;
+        margin-top: 14px;
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 24px;
+        background: #10243b;
+        color: #fff;
+        pointer-events: auto;
+    }
+}
+
+@media (max-width: 719px) {
+    .who {
+        top: 72px;
+
+        font-size: min(5.5vw, 1.5rem);
+    }
+
+    .nav {
+        top: 12px;
+        right: auto;
+        left: calc(var(--edge) - 12px);
+    }
+
+    .invite {
+        right: var(--edge);
+        bottom: 21%;
+        font-size: 1.0625rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plane { display: none; }
+    .read { animation: none; }
+}
