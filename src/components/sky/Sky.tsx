@@ -15,7 +15,7 @@ const PEN = (w: number) => Math.max(6, Math.min(15, w * 0.0105));
 function nameBox(w: number, h: number): Box {
     return w < 720
         ? { x: w * 0.06, y: h * 0.2, w: w * 0.88, h: h * 0.26 }
-        : { x: w * 0.14, y: h * 0.15, w: w * 0.72, h: h * 0.4 };
+        : { x: w * 0.1, y: h * 0.11, w: w * 0.66, h: h * 0.36 };
 }
 
 export default function Sky() {
@@ -202,7 +202,8 @@ export default function Sky() {
             pointer = point(e);
             if (!drawing) return;
             const stroke = ink[ink.length - 1];
-            for (const each of e.getCoalescedEvents?.() ?? [e]) {
+            const between = e.getCoalescedEvents?.() ?? [];
+            for (const each of between.length ? between : [e]) {
                 const p = point(each), q = stroke[stroke.length - 1];
                 if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 1.5) stroke.push(p);
             }
@@ -277,7 +278,7 @@ export default function Sky() {
                 </p>
             )}
             <div className={styles.words}>
-                <h1>I’m Prashant Chataut. I build AI models at Consica Labs, and apps of my own.</h1>
+                <h1><span>I’m Prashant Chataut.</span> I build AI models at Consica Labs, and apps of my own.</h1>
                 <div className={styles.invite}>
                     <p role="status">{read ? `Glyph read “${read.text}”.` : message}</p>
                     <button type="button" onClick={() => arm(!armed)} aria-pressed={armed}>{armed ? 'Stop writing' : 'Write in the sky'}</button>

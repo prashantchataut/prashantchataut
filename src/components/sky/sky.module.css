@@ -51,17 +51,19 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 15.5rem);
     gap: 24px 48px;
     align-items: end;
-    max-width: var(--page);
+    max-width: calc(var(--page) - 2 * var(--edge));
     margin-inline: auto;
     pointer-events: none;
 }
 
 .words h1 {
-    max-width: 21ch;
+    max-width: 23ch;
     font-size: clamp(2.125rem, 1.1rem + 3vw, 3.875rem);
     line-height: 1.06;
     letter-spacing: -0.022em;
 }
+
+.words h1 span { display: block; }
 
 .invite p {
     min-height: 3lh;

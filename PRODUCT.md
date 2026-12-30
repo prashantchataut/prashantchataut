@@ -40,7 +40,7 @@ Teen age-flex / gimmick portfolios (pronunciation roast games, birthday overlays
 - **Work and self first.** Projects and presence carry the page; age is never the story.
 - **Show, don’t tell.** Real product screenshots and shipping links beat slogans.
 - **Warm without gimmicks.** Personality through tone and craft, not interactive stunts or insults.
-- **Preserve what already works.** Keep the current typography and overall visual language unless a change clearly serves clarity.
+- **One hand.** Everything looks sprayed or drawn by the same person: smoke in the sky, airbrushed pictures, one blue pen line. New pictures come from `art/`.
 - **Careful by default.** Accessible contrast, reduced motion, and respectful copy are non-negotiable.
 
 ## Accessibility & Inclusion

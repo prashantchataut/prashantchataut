@@ -2,7 +2,7 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 32px;
-    row-gap: clamp(96px, 13vw, 190px);
+    row-gap: clamp(84px, 9vw, 136px);
     max-width: var(--page);
     margin: 0 auto;
     padding: clamp(72px, 9vw, 130px) var(--edge) 0;
@@ -72,8 +72,8 @@
 .project[data-name='luminos'] .text p { margin-top: 6px; }
 
 .project[data-name='kairos'] { grid-column: 1 / span 7; }
-.project[data-name='apex'] { grid-column: 8 / -1; margin-top: clamp(80px, 17vw, 250px); }
-.project[data-name='retra'] { grid-column: 1 / span 6; margin-top: clamp(60px, 12vw, 180px); }
+.project[data-name='apex'] { grid-column: 8 / -1; margin-top: clamp(80px, 14vw, 205px); }
+.project[data-name='retra'] { grid-column: 1 / span 6; margin-top: clamp(40px, 5vw, 76px); }
 .project[data-name='nebians'] { grid-column: 7 / -1; }
 
 .project[data-name='kairos'] .picture { margin-inline: -8% -2%; }
@@ -116,7 +116,7 @@
 .line text {
     fill: var(--ink);
     font-family: var(--serif);
-    font-size: 34px;
+    font-size: 32px;
     transition: opacity 160ms;
 }
 

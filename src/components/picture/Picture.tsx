@@ -13,6 +13,8 @@ type Props = {
     /** The real app. The picture comes apart and lands again as this. */
     screens?: { src: string; alt: string };
     showScreens?: boolean;
+    /** Stills named 00, 01 and so on, run through as the page scrolls. */
+    reel?: { path: string; count: number };
 };
 
 const load = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
@@ -23,13 +25,14 @@ const load = (src: string) => new Promise<HTMLImageElement>((resolve, reject) =>
     image.src = src;
 });
 
-export default function Picture({ src, width, height, alt, finish, screens, showScreens = false }: Props) {
+export default function Picture({ src, width, height, alt, finish, screens, showScreens = false, reel }: Props) {
     const box = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
     const turn = useRef<(to: boolean) => void>(() => {});
     const [painted, setPainted] = useState(false);
     const [settled, setSettled] = useState(false);
     const screensSrc = screens?.src;
+    const reelPath = reel?.path, reelCount = reel?.count ?? 0;
 
     useEffect(() => {
         const frame = box.current!, surface = canvas.current!;
@@ -54,7 +57,7 @@ export default function Picture({ src, width, height, alt, finish, screens, show
             const dt = Math.min(0.04, last ? (now - last) / 1000 : 0.016);
             last = now;
             if (calm.matches) shot.landed = target;
-            else if (target) shot.landed = Math.min(1, shot.landed + dt / (isApp ? 0.8 : 1.35));
+            else if (target) shot.landed = Math.min(1, shot.landed + dt / (isApp ? 0.6 : 0.9));
             else shot.landed = Math.max(0, shot.landed - dt / 0.42);
             shot.push += (pushTo - shot.push) * Math.min(1, dt * (pushTo ? 12 : 3.2));
             pushTo *= Math.exp(-dt * 5);
@@ -75,10 +78,11 @@ export default function Picture({ src, width, height, alt, finish, screens, show
         const size = () => {
             const w = frame.clientWidth, h = frame.clientHeight;
             if (!w) return;
-            scale = Math.min(devicePixelRatio || 1, 1.5);
+            // Engraved marks must land on whole pixels. Everything else is grain, which hides the difference.
+            scale = Math.min(devicePixelRatio || 1, finish === 'engraving' ? 2 : 1.5);
             surface.width = Math.round(w * scale);
             surface.height = Math.round(h * scale);
-            if (seen) paint();
+            paint();
         };
 
         turn.current = to => {
@@ -91,6 +95,22 @@ export default function Picture({ src, width, height, alt, finish, screens, show
             if (to && !app && screensSrc) load(screensSrc).then(image => { if (alive) { app = image; wake(); } }, () => {});
         };
 
+        const stills: HTMLImageElement[] = [];
+        const scrub = () => {
+            const room = document.documentElement.scrollHeight - innerHeight;
+            const still = stills[Math.round(Math.max(0, Math.min(1, scrollY / room)) * (reelCount - 1))];
+            if (!still || still === shot.image) return;
+            shot.image = still;
+            wake();
+        };
+        const threadReel = async () => {
+            for (let i = 0; i < reelCount && alive; i++) {
+                const still = await load(`${reelPath}${String(i).padStart(2, '0')}.webp`).catch(() => null);
+                if (still) stills[i] = still;
+                if (alive) scrub();
+            }
+        };
+
         const near = new IntersectionObserver(([e]) => {
             if (!e.isIntersecting) return;
             near.disconnect();
@@ -100,6 +120,10 @@ export default function Picture({ src, width, height, alt, finish, screens, show
                 if (!shot.image) shot.image = image;
                 size();
                 watch.observe(frame);
+                if (reelPath && !calm.matches) {
+                    addEventListener('scroll', scrub, { passive: true });
+                    void threadReel();
+                }
             }, () => {});
         }, { rootMargin: '900px 0px' });
         const watch = new IntersectionObserver(([e]) => {
@@ -107,7 +131,7 @@ export default function Picture({ src, width, height, alt, finish, screens, show
             watch.disconnect();
             seen = true;
             wake();
-        }, { rootMargin: '0px 0px -18% 0px' });
+        }, { rootMargin: '0px 0px -6% 0px' });
         near.observe(frame);
 
         let px = 0, py = 0;
@@ -131,9 +155,10 @@ export default function Picture({ src, width, height, alt, finish, screens, show
             near.disconnect();
             watch.disconnect();
             observer.disconnect();
+            removeEventListener('scroll', scrub);
             frame.removeEventListener('pointermove', blow);
         };
-    }, [src, finish, screensSrc]);
+    }, [src, finish, screensSrc, reelPath, reelCount]);
 
     useEffect(() => { turn.current(showScreens); }, [showScreens]);
 

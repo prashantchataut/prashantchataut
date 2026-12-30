@@ -1,0 +1,191 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --edge: clamp(20px, 4.4vw, 64px);
+    --page: 1400px;
+    --ink: #1c1d26;
+    --pen: #1f49d6;
+    --serif: var(--newsreader), var(--tiro), Georgia, serif;
+    --sans: var(--instrument), var(--tiro), system-ui, sans-serif;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+html, body { overflow-x: clip; }
+
+body {
+    text-wrap: pretty;
+}
+
+h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+}
+
+ul { list-style: none; }
+img, canvas { display: block; max-width: none; }
+
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 150ms;
+}
+
+a:hover { text-decoration-color: currentColor; }
+
+button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2.5px solid var(--pen);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+h2:focus:not(:focus-visible) { outline: none; }
+
+::selection { background: var(--pen); color: #fff; }
+
+.skip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 9;
+    padding: 12px 18px;
+    background: var(--ink);
+    color: #fff;
+    translate: 0 -200%;
+}
+
+.skip:focus { translate: 0; }
+
+.top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 14px var(--edge);
+    display: flex;
+    justify-content: flex-end;
+    gap: 28px;
+    color: #fff;
+}
+
+.top a {
+    padding: 10px 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration-color: transparent;
+}
+
+.top a:hover { text-decoration-color: currentColor; }
+.top :focus-visible { outline-color: #fff; }
+
+.poem {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: clamp(96px, 12vw, 180px) var(--edge) clamp(40px, 6vw, 90px);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: center;
+    column-gap: clamp(24px, 5vw, 80px);
+}
+
+.poem > div:last-child { container-type: inline-size; }
+
+/* Sized to its column so the poem keeps its own line breaks. */
+.poem blockquote {
+    font-family: var(--serif);
+    font-size: min(2.375rem, 4.85cqi);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    white-space: pre-line;
+}
+
+.poem p { margin-top: 26px; font-size: 1.125rem; }
+.poem a { display: inline-block; padding: 10px 0; }
+
+.foot {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* The gradient keeps the white links readable until the picture has landed on it. */
+.foot > div:first-child {
+    width: max(100%, 1500px);
+    margin-left: 50%;
+    translate: -50%;
+    background: linear-gradient(transparent 38%, #a468b4 68%, #5550b2 86%, #2b388f);
+}
+
+.foot address {
+    position: absolute;
+    inset: auto var(--edge) clamp(24px, 4vw, 52px);
+    max-width: calc(var(--page) - 2 * var(--edge));
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 28px;
+    font-style: normal;
+    font-size: 1.0625rem;
+}
+
+.foot a { padding: 10px 0; }
+
+.foot a:first-child {
+    flex-basis: 100%;
+    width: fit-content;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 0.4rem + 4.7vw, 4.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-underline-offset: 0.14em;
+}
+
+.foot a:last-child { margin-left: auto; }
+.foot :focus-visible { outline-color: #fff; }
+
+@media (max-width: 719px) {
+    .top { justify-content: flex-start; gap: 24px; padding-block: 8px; }
+    .poem { grid-template-columns: 1fr; row-gap: 20px; }
+    .poem > div:first-child { width: 72%; margin: 0 auto; }
+    .foot > div:first-child { width: 1040px; }
+    .foot address { gap: 0 22px; }
+    .foot a:last-child { margin-left: 0; }
+}
+
+.lost {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.lost > div:first-child { padding: clamp(80px, 14vh, 150px) var(--edge) 48px; }
+.lost h1 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem); line-height: 1.05; letter-spacing: -0.025em; }
+.lost p { margin-top: 16px; font-size: 1.125rem; }
+.lost a { display: inline-block; padding: 10px 0; }
+.lost > div:last-child { width: max(100%, 1200px); margin-left: 50%; translate: -50%; }

@@ -5,7 +5,7 @@ usage: python art/compose.py kairos luminos retra nebians glamo
 import sys
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter, map_coordinates
+from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filter, map_coordinates
 
 RENDERS, SITE = '/tmp/art/out/', '/tmp/hoplite/workspace/public/art/'
 
@@ -77,10 +77,11 @@ def out(name, col, a, w, look=True):
     p.resize((900, round(p.height * 900 / p.width)), Image.LANCZOS).save(RENDERS + 'look-' + name + '.png')
 
 def apex():
-    im, a = render('apex'); im, a = im[90:], a[90:]; h, w = a.shape; X, Y = grid(w, h); im = gaussian_filter(im, (1, 1, 0))
+    (im, a), (phone, pa) = ([layer[90:] for layer in render(n)] for n in ('apex', 'apex-phone')); h, w = a.shape; X, Y = grid(w, h); im = gaussian_filter(im, (1, 1, 0))
     rock = ramp(np.clip((lum(im) - .30) / .62, 0, 1), [(0, '#0c1440'), (.18, '#1b2f9e'), (.42, '#4a63e0'), (.62, '#ff9d7e'), (.82, '#ffd0b4'), (1, '#fff3e6')])
-    pm = gaussian_filter(((np.abs(X - 650) < 40) & (Y < 303) & (Y > 140)).astype(np.float32), .6)[..., None]
-    out('apex', rock * (1 - pm) + np.clip(im * 1.15, 0, 1) * pm, a * (1 - ss(.70, .97, Y / h + (noise(w, h, 300, 4) - .5) * .16)), 1300)
+    a = a * (1 - ss(.70, .95, Y / h + (noise(w, h, 300, 4) - .5) * .16)); n = (noise(w, h, 260, 8) - .5) * .12
+    a = a * ss(.0, .13, X / w + n) * ss(.0, .13, 1 - X / w + n)
+    out('apex', over(rock, np.clip(phone * 1.1, 0, 1), pa), np.maximum(a, pa), 1300)
 
 def kairos():
     w, h = 1500, 1300; X, Y = grid(w, h); t = Y / h + (noise(w, h, 600, 2, 3) - .5) * .12
@@ -106,7 +107,11 @@ def retra():
     out('retra', (im * a[..., None] + f * (fa * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al, 1300)
 
 def nebians():
-    im, a = render('nebians'); h, w = a.shape; L = np.clip((lum(im) - .06) / .84, 0, 1); L = 1 - (1 - L) * patch(w, h, 3, .0, .10, .08)
+    # Dark edges are drawn in, or white books on a white page have no outline to engrave.
+    im, _ = render('nebians'); L = lum(im); h, w = L.shape; soft = gaussian_filter(L, 1.2)
+    edge = np.clip(np.hypot(*np.gradient(soft)) * 14 - .12, 0, 1)
+    L = np.clip((L - .05) / .80, 0, 1) ** 1.25; L = np.minimum(L, 1 - gaussian_filter(edge, .8) * .85)
+    L = 1 - (1 - L) * patch(w, h, 3, .0, .10, .08)
     out('nebians', np.repeat(L[..., None], 3, 2), np.ones_like(L), 1500, False)
 
 def glamo():
@@ -115,6 +120,25 @@ def glamo():
     im, a = place(*render('glamo'), w, h, 1.16, 750, 640); f = over(f, rgb('#c4365a'), gaussian_filter(np.roll(a, (30, 60), (0, 1)), 30) * .3)
     fa = ss(.10, .55, Y / h + (noise(w, h, 500, 25) - .5) * .5) * ss(.0, .16, X / w) * (1 - ss(.84, 1, X / w)); al = a + fa * (1 - a)
     out('glamo', (im * a[..., None] + f * (fa * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al * (1 - ss(.74, .96, Y / h + (noise(w, h, 260, 19) - .5) * .12)), 1300)
+
+def grace():
+    w, h = 1280, 1600; X, Y = grid(w, h); t = Y / h + (noise(w, h, 700, 6, 3) - .5) * .16; W, H = 640, 800
+    def sky(stops, tones, light):
+        f = ramp(t, stops)
+        for k, (seed, banks) in enumerate(((81, [(250, 760, 1100, 420, 60), (1120, 700, 900, 380, 60)]), (92, [(700, 1120, 1500, 420, 80)]))):
+            c, a = clouds(w, h, banks, seed=seed, light=light, tones=tones); f = over(f, c, a * .95)
+        return np.asarray(Image.fromarray((np.clip(f, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
+    day = sky([(0, '#3f6fc6'), (.4, '#8db4ea'), (.66, '#ffd3c2'), (1, '#ffeadb')], ('#ffffff', '#eadcec', '#9da3d6', '#5f74b8'), (.6, .5))
+    night = sky([(0, '#070b2a'), (.4, '#1d2a78'), (.7, '#5b4fa6'), (1, '#8a6cb8')], ('#b9bdf2', '#7f82cc', '#3d4296', '#181d58'), (.4, -.8))
+    fade = patch(W, H, 12, .0, .07, .07)
+    for i in range(20):
+        im, a = render(f'grace-{i:02d}')
+        # The joints of the sashes render black where two faces share a plane. Fill them from beside.
+        hole = binary_dilation((lum(im) < .10) & (a > .5), iterations=2)
+        im = im[tuple(distance_transform_edt(hole, return_distances=False, return_indices=True))]
+        for theme, back, tint in (('day', day, (1.07, 1.03, 1.05)), ('night', night, (.25, .28, .58))):
+            f = over(back, np.clip(im * np.array(tint, np.float32), 0, 1), a)
+            Image.fromarray((np.clip(np.dstack([f, fade]), 0, 1) * 255 + .5).astype(np.uint8), 'RGBA').save(f'{SITE}grace/{theme}-{i:02d}.webp', quality=74, method=6, alpha_quality=80)
 
 def dusk():
     w, h = 2400, 1200; X, Y = grid(w, h); t = Y / h + (noise(w, h, 900, 13, 3) - .5) * .10

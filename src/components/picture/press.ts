@@ -35,7 +35,7 @@ void main(){
   if(uFinish < .5){
     vec4 n = noise(gl_FragCoord.xy), m = noise(gl_FragCoord.xy*.5+vec2(91.,37.));
     vec2 j = n.xy+m.xy-1.;
-    float reach = 5. + away*away*230.*(.35+m.z) + blow*70.;
+    float reach = clamp(uSize.x/190., 2., 4.2) + away*away*230.*(.35+m.z) + blow*70.;
     c = pick(px + j*reach - normalize(from+.01)*blow*34.*n.z);
     a = c.a*smoothstep(m.w*.75, m.w*.75+.25, uLanded*1.02);
     a = smoothstep(n.z*.86, n.z*.86+.14, a+.02*step(.03,a));
@@ -51,7 +51,7 @@ void main(){
     c.rgb = c.a > .001 ? c.rgb/c.a : c.rgb;
     c.rgb += (n.w-.5)*.17 + (noise(gl_FragCoord.xy).x-.5)*.05;
   } else if(uFinish < 2.5){
-    float cell = 2.;
+    float cell = max(1., floor(uScale+.01))/uScale;
     vec2 id = floor(px/cell);
     vec4 n = noise(id);
     vec2 j = (n.xy-.5)*(away*away*60.+blow*46.);

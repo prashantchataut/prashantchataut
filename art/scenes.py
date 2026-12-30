@@ -9,7 +9,7 @@ random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 S.render.engine = 'CYCLES'
-S.cycles.samples = 24 if draft else 72
+S.cycles.samples = 24 if draft else 64
 S.cycles.use_denoising = True
 S.cycles.max_bounces = 6
 S.render.film_transparent = True
@@ -57,7 +57,7 @@ def box(x, y, z, loc=(0, 0, 0), rot=(0, 0, 0), m=None, r=.03, seg=6):
     o.scale = (x, y, z); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if r:
         b = o.modifiers.new('b', 'BEVEL'); b.width = r; b.segments = seg; b.limit_method = 'NONE'
-    return done(o, m)
+    return done(o, m, r > 0)
 
 def cyl(r, d, loc=(0, 0, 0), rot=(0, 0, 0), m=None, bev=.02, v=96):
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, location=loc, rotation=rot, vertices=v); o = bpy.context.object
@@ -122,13 +122,17 @@ def apex():
         ang = math.atan2(y, x)
         rib = abs(math.sin(ang * 2.5 + .5 + noise.noise(Vector((x * .5, y * .5, 5))) * 1.1))
         return base + (ridge - 1.35) * .8 * min(1, r / 1.1) - rib * .42 * min(1, r / 2.2)
-    terrain(80 if draft else 420, 13, h, mat('#d9dde6', .9))
+    rock = terrain(80 if draft else 420, 13, h, mat('#d9dde6', .9))
     top = h(0, 0)
-    body = [box(.52, .055, 1.07, m=mat('#101114', .35), r=.06), plane(.475, 1.025, (0, -.0285, 0), (math.pi / 2, 0, 0), image_mat('/tmp/art/src/apex-home.png', 2.2))]
-    group(body, (0, -.05, top + .42), (0, 0, math.radians(-14)))
+    k = 1.9
+    body = [box(.56, .07, 1.11, m=mat('#c9cfe6', .3, .6), r=.034), plane(.5, 1.05, (0, -.0365, 0), (math.pi / 2, 0, 0), image_mat('/tmp/art/src/apex-mark.png', 1.6))]
+    group(body, (0, -.05, top + .5 * k), (0, 0, math.radians(-16)), k)
     world((.36, .42, .75), .42)
     sun((-.86, .30, -.50), 4.4, '#ffd2b0', .02)
-    cam((0, -13.5, 3.4), (0, 0, 2.35), 50, 1300, 1300)
+    cam((0, -14.6, 3.6), (0, 0, 2.95), 50, 1300, 1300)
+    shoot('apex')
+    rock.hide_render = True
+    shoot('apex-phone')
 
 def kairos():
     # A mailbox holding a letter, flag up.
@@ -244,7 +248,7 @@ def nebians():
             box(1.0 if r % 3 == 2 else 1.2, .028, .004, (x + v.x, y + v.y, .05), (0, 0, math.radians(a)), deep, 0)
     group([cyl(.06, 1.7, (0, 0, 0), (0, math.pi / 2, 0), clay, .005, 6), prism([(-.0, .06), (.22, 0), (0, -.06)], .1, (.85, 0, 0), (0, 0, 0), page, 0), cyl(.062, .16, (-.9, 0, 0), (0, math.pi / 2, 0), deep, .02)], (2.55, -1.7, .1), (0, 0, math.radians(-33)))
     g = plane(40, 40, (0, 0, 0), (0, 0, 0), mat('#ffffff', 1))
-    world((1, 1, 1), .5); sun((.72, .5, -.62), 3.1, '#ffffff', .06)
+    world((1, 1, 1), .34); sun((.72, .5, -.62), 2.5, '#ffffff', .06)
     cam((-2.4, -8.6, 6.6), (.05, 0, .95), 52, 1500, 1050)
 
 def glamo():
@@ -271,6 +275,34 @@ def glamo():
     world((1, .78, .8), .62); area((-4, -4, 5), (0, 0, .6), 2.2, 640, '#fff2ea'); area((4.5, -1, 2), (0, 0, .5), 2, 330, '#ff9bb0'); area((0, 5, 4), (0, 0, 1), 4, 360, '#ffd9c9')
     cam((0, -9.6, 1.1), (0, 0, .62), 50, 1300, 1100)
 
+def grace():
+    # A window that shuts over the length of the poem. The sky goes in behind it later.
+    wall, wood, brass = mat('#efe6ee', .9), mat('#f7f3f4', .45), mat('#d9a35a', .3, 1)
+    for x, z, w, h in ((-3.2, 1.5, 4.4, 9), (3.2, 1.5, 4.4, 9), (0, 5, 2, 4), (0, -2, 2, 4)): box(w, .5, h, (x, .25, z), m=wall, r=0)
+    for x in (-.97, .97): box(.1, .16, 3.02, (x, .32, 1.5), m=wood, r=.015)
+    for z in (.03, 2.97): box(2.02, .14, .1, (0, .32, z), m=wood, r=.015)
+    box(2.5, .5, .09, (0, -.1, -.03), m=wood, r=.03)
+    glass = bpy.data.materials.new('glass'); glass.use_nodes = True; g = glass.node_tree.nodes['Principled BSDF']
+    g.inputs['Base Color'].default_value = (.8, .88, 1, 1); g.inputs['Roughness'].default_value = .15; g.inputs['Alpha'].default_value = .2
+    sashes = []
+    for s in (1, -1):
+        W, H = .91, 2.82; parts = []
+        for x in (.045, W - .045): parts.append(box(.09, .07, H, (s * x, 0, H / 2), m=wood, r=.012))
+        for z in (.05, H - .05): parts.append(box(W - .1, .07, .1, (s * W / 2, 0, z), m=wood, r=.012))
+        for z in (H / 3, H * 2 / 3): parts.append(box(W - .1, .05, .045, (s * W / 2, 0, z), m=wood, r=.008))
+        parts.append(plane(W - .12, H - .12, (s * W / 2, 0, H / 2), (math.pi / 2, 0, 0), glass))
+        if s < 0: parts += [cyl(.03, .1, (s * (W - .05), -.07, H * .46), (math.pi / 2, 0, 0), brass, .006), box(.034, .034, .24, (s * (W - .05), -.12, H * .46 - .09), m=brass, r=.012)]
+        sashes.append((s, group(parts, (-s * .915, .26, .09))))
+    world((.78, .8, 1), .55); sun((-.46, -.72, -.5), 3.6, '#fff0dd', .03); area((2.5, -5, 4), (0, 0, 1.5), 4, 190, '#ffe9e2')
+    cam((1.15, -8.1, 2.15), (0, 0, 1.46), 70, 640, 800); S.cycles.samples = 24
+    count = 20
+    for i in range(count):
+        t = i / (count - 1)
+        for s, sash in sashes: sash.rotation_euler = (0, 0, -s * math.radians((104 if s > 0 else 82) * (1 - t) ** 1.25))
+        if not draft or i in (0, 10, 19): shoot(f'grace-{i:02d}')
+
+def shoot(file):
+    S.render.filepath = f'/tmp/art/out/{file}.png'; bpy.ops.render.render(write_still=True)
+
 globals()[name]()
-S.render.filepath = f'/tmp/art/out/{name}.png'
-bpy.ops.render.render(write_still=True)
+if name not in ('apex', 'grace'): shoot(name)
