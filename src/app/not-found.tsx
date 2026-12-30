@@ -10,7 +10,7 @@ export default function NotFound() {
                 <h1>There’s nothing at this address.</h1>
                 <p>The link may be old. <a href="/">Go to the front page</a></p>
             </div>
-            <div><Picture src="/art/dusk.webp" width={2400} height={1200} alt="" finish="spray" /></div>
+            <div><Picture src="/art/dusk.webp" width={2400} height={1200} alt="" /></div>
         </main>
     );
 }

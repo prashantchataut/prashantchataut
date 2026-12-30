@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { destinations, work } from '@/data/work';
+import { calm } from '@/lib/calm';
 import { bounds, closest, fit, lengthOf, toLine, upTo, type Box, type Stroke } from './ink';
 import { signature } from './name';
 import { Painter } from './paint';
@@ -33,7 +34,6 @@ export default function Sky() {
         const canvas = canvasRef.current!, sky = skyRef.current!;
         const painter = Painter.create(canvas);
         if (!painter) return;
-        const calm = matchMedia('(prefers-reduced-motion: reduce)');
         let raf = 0, last = 0, time = 20, w = 0, h = 0;
         let name: Stroke[] = [], nameLength = 0, written = calm.matches ? Infinity : 0;
         let ink: Stroke[] = [], drawing = false, inkStale = false;
@@ -233,7 +233,10 @@ export default function Sky() {
         sky.addEventListener('pointerleave', leave);
         addEventListener('scroll', wake, { passive: true });
         document.addEventListener('visibilitychange', visible);
-        calm.addEventListener('change', wake);
+        const unwatch = calm.watch(() => {
+            if (calm.matches && nameLength) { written = nameLength; painter.name.draw(name, PEN(w)); }
+            wake();
+        });
 
         return () => {
             alive = false;
@@ -248,13 +251,13 @@ export default function Sky() {
             sky.removeEventListener('pointerleave', leave);
             removeEventListener('scroll', wake);
             document.removeEventListener('visibilitychange', visible);
-            calm.removeEventListener('change', wake);
+            unwatch();
             worker?.terminate();
         };
     }, [arm]);
 
     const message = {
-        idle: 'Write a word in the sky and Glyph, my handwriting model, will read it.',
+        idle: 'Write a word in the sky. Glyph, a model I built, will try to read it.',
         fetching: 'Loading the model, 12 MB the first time.',
         reading: 'Reading.',
         unclear: 'Glyph couldn’t read that. Try bigger letters on one line.',
@@ -278,7 +281,7 @@ export default function Sky() {
                 </p>
             )}
             <div className={styles.words}>
-                <h1><span>I’m Prashant Chataut.</span> I build AI models at Consica&nbsp;Labs, and apps of my own.</h1>
+                <h1><span>I’m Prashant Chataut.</span> I build AI models and apps.</h1>
                 <div className={styles.invite}>
                     <p role="status">{read ? `Glyph read “${read.text}”.` : message}</p>
                     <button type="button" onClick={() => arm(!armed)} aria-pressed={armed}>{armed ? 'Stop writing' : 'Write in the sky'}</button>

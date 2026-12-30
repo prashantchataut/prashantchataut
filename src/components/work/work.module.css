@@ -1,159 +1,118 @@
+/* Every project fills its own block of colour, edge to edge. The films are lit to match. */
 .work {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 32px;
-    row-gap: clamp(84px, 9vw, 136px);
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: clamp(72px, 9vw, 130px) var(--edge) 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .project {
-    grid-column: 1 / -1;
-    scroll-margin-block: 40px;
+    --field: #fff;
+    --on: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(40px, 4.4vw, 72px) var(--edge);
+    overflow: clip;
+    background: var(--field);
+    color: var(--on);
 }
 
-.text { margin-top: 20px; }
+.project ::selection { background: var(--on); color: var(--field); }
+.project :focus-visible { outline-color: var(--on); }
+
+.project[data-name='glyph'] { --field: #ffc42e; }
+.project[data-name='kairos'] { --field: #f2553d; }
+.project[data-name='apex'] { --field: #0f6b52; --on: #fffaf0; }
+.project[data-name='luminos'] { --field: #2b2350; --on: #fffaf0; }
+.project[data-name='retra'] { --field: #9fe6c3; }
+.project[data-name='nebians'] { --field: #7ea4ff; }
+.project[data-name='glamo'] { --field: #ff9ec4; }
 
 .text h2 {
-    font-size: clamp(2.5rem, 1.6rem + 2.5vw, 4rem);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
+    font-size: clamp(3.25rem, 1.4rem + 5.4vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
     outline-offset: 8px;
 }
 
 .text p {
-    max-width: 30rem;
-    margin-top: 14px;
-    font-size: 1.125rem;
-    line-height: 1.5;
+    max-width: 29rem;
+    margin-top: 20px;
+    font-size: 1.1875rem;
+    line-height: 1.45;
 }
 
 .text ul {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 22px;
-    margin-top: 14px;
+    gap: 0 24px;
+    margin-top: 12px;
 }
 
-.text a {
-    display: block;
-    padding: 10px 0;
-    font-size: 1.0625rem;
-}
-
+.text a,
 .text button {
+    display: block;
     min-height: 44px;
-    margin-right: 2px;
-    padding: 0 18px;
-    border-radius: 22px;
-    background: #e9edfb;
-    color: #17307f;
+    padding: 9px 0;
     font-size: 1.0625rem;
-    transition: background-color 150ms, scale 140ms ease-out;
+    font-weight: 500;
+    text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.28em;
 }
-
-.text button:active { scale: 0.97; }
 
 @media (hover: hover) {
-    .text button:hover { background: #d9e0f9; }
+    .text a:hover,
+    .text button:hover { text-decoration-color: currentColor; }
 }
 
-/* The wide ones put the name on the left and the words on the right. */
-.project[data-name='glyph'] .text,
-.project[data-name='luminos'] .text {
+/* One across: the name on one side, the words on the other. */
+.project[data-name='glyph'] { grid-column: 1 / -1; padding-top: 0; }
+.project[data-name='glyph'] .film { width: min(100%, 1240px); margin: -1% auto 0; }
+.project[data-name='glyph'] .text {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     column-gap: 32px;
-}
-
-.project[data-name='glyph'] .text p,
-.project[data-name='luminos'] .text p { margin-top: 6px; }
-
-.project[data-name='kairos'] { grid-column: 1 / span 7; }
-.project[data-name='apex'] { grid-column: 8 / -1; margin-top: clamp(80px, 14vw, 205px); }
-.project[data-name='retra'] { grid-column: 1 / span 6; margin-top: clamp(40px, 5vw, 76px); }
-.project[data-name='nebians'] { grid-column: 7 / -1; }
-
-.project[data-name='kairos'] .picture { margin-inline: -8% -2%; }
-.project[data-name='apex'] .picture { margin-inline: -9% -14%; }
-.project[data-name='retra'] .picture { margin-inline: -10% -2%; }
-.project[data-name='nebians'] .picture { margin-inline: -6% -6%; }
-
-.project[data-name='luminos'] .picture {
-    width: min(100vw, 1760px);
-    margin-left: 50%;
-    translate: -50%;
-}
-
-.project[data-name='glamo'] {
-    display: grid;
-    grid-template-columns: subgrid;
     align-items: end;
 }
 
-.project[data-name='glamo'] .picture { grid-column: 5 / -1; margin-right: -6%; }
-.project[data-name='glamo'] .text { grid-column: 1 / span 4; grid-row: 1; padding-bottom: 12%; position: relative; }
+/* Two up, words first, so the mailbox can stand on the bottom edge. */
+.project[data-name='kairos'],
+.project[data-name='apex'] { padding-bottom: 0; }
+.project[data-name='kairos'] .text,
+.project[data-name='apex'] .text { order: -1; }
+.project[data-name='kairos'] .film,
+.project[data-name='apex'] .film { width: min(100%, 700px); margin: 0 auto; }
 
-.line svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
+/* One across, side by side. */
+.project[data-name='luminos'],
+.project[data-name='glamo'] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: center;
+    column-gap: 32px;
+    padding-block: clamp(24px, 3vw, 48px);
 }
+.project[data-name='luminos'] .film { order: 1; margin-right: calc(var(--edge) * -0.6); width: auto; }
+.project[data-name='glamo'] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-bottom: 0; }
+.project[data-name='glamo'] .text { padding-bottom: clamp(24px, 3vw, 48px); }
 
-.line svg[data-layout='tall'] { display: none; }
+/* Two up, picture first. */
+.project[data-name='retra'],
+.project[data-name='nebians'] { padding-top: 0; }
+.project[data-name='retra'] .film,
+.project[data-name='nebians'] .film { width: min(100%, 680px); margin: 0 auto; }
 
-.line path {
-    fill: none;
-    stroke: var(--pen);
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.line text {
-    fill: var(--ink);
-    font-family: var(--serif);
-    font-size: 32px;
-    transition: opacity 160ms;
-}
-
-.line text[data-read='false'] { opacity: 0; }
-
-@media (max-width: 1023px) {
-    .project[data-name='glamo'] { display: block; }
-    .project[data-name='glamo'] .text { padding: 0; }
-}
-
-@media (max-width: 719px) {
-    .work { row-gap: 88px; }
-
+@media (max-width: 899px) {
     .project[data-name] {
         grid-column: 1 / -1;
-        margin-top: 0;
+        display: flex;
+        padding-block: 44px 40px;
     }
-
-    .project[data-name] .text { display: block; margin-top: 8px; }
-    .project[data-name='glyph'] .text { margin-top: 36px; }
-    .project[data-name] .text p { margin-top: 10px; font-size: 1.0625rem; }
-    .project[data-name] .picture { margin-inline: calc(var(--edge) * -1); }
-
-    .text ul { column-gap: 14px; }
-    .text button { margin-right: 0; padding-inline: 14px; }
-    .text a, .text button { font-size: 1rem; }
-
-    .project[data-name='luminos'] .picture {
-        width: auto;
-        margin-inline: calc(var(--edge) * -1);
-        translate: none;
-        overflow: hidden;
-    }
-    .project[data-name='luminos'] .picture > * { width: 150%; margin-left: -25%; }
-    .project[data-name='luminos'] .picture:has([data-app='true']) > * { width: 100%; margin-left: 0; }
-
-    .line svg[data-layout='wide'] { display: none; }
-    .line svg[data-layout='tall'] { display: block; }
-    .line text { font-size: 26px; }
+    .project[data-name] .film { order: 1; width: auto; margin: 12px calc(var(--edge) * -0.6) 0; }
+    .project[data-name='kairos'],
+    .project[data-name='glamo'] { padding-bottom: 0; }
+    .project[data-name='glyph'] .text { display: block; }
+    .project[data-name='glyph'] .film { margin-inline: calc(var(--edge) * -1); }
+    .project[data-name='glamo'] .text { padding-bottom: 0; }
+    .text p { margin-top: 16px; font-size: 1.125rem; }
 }

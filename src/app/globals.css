@@ -152,7 +152,13 @@ h2:focus:not(:focus-visible) { outline: none; }
     font-size: 1.0625rem;
 }
 
-.foot a { padding: 10px 0; }
+.writing,
+.foot { background: #ece3f1; }
+
+.foot a,
+.foot button { padding: 10px 0; }
+
+.foot button { text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.28em; }
 
 .foot a:first-child {
     flex-basis: 100%;
@@ -164,7 +170,7 @@ h2:focus:not(:focus-visible) { outline: none; }
     text-underline-offset: 0.14em;
 }
 
-.foot a:last-child { margin-left: auto; }
+.foot a:last-of-type { margin-left: auto; }
 .foot :focus-visible { outline-color: #fff; }
 
 @media (max-width: 719px) {
@@ -173,7 +179,7 @@ h2:focus:not(:focus-visible) { outline: none; }
     .poem > div:first-child { width: 72%; margin: 0 auto; }
     .foot > div:first-child { width: 1040px; }
     .foot address { gap: 0 22px; }
-    .foot a:last-child { margin-left: 0; }
+    .foot a:last-of-type { margin-left: 0; }
 }
 
 .lost {

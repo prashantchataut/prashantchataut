@@ -1,3 +1,4 @@
+import Stop from '@/components/film/Stop';
 import Picture from '@/components/picture/Picture';
 import Sky from '@/components/sky/Sky';
 import Project from '@/components/work/Project';
@@ -19,25 +20,26 @@ export default function Home() {
                 <section id="work" className={styles.work} aria-label="Work">
                     {work.map(project => <Project key={project.id} project={project} />)}
                 </section>
-                <section id="writing" aria-label="Writing">
+                <section id="writing" className="writing" aria-label="Writing">
                     {posts.map(post => (
                         <article key={post.slug} className="poem">
-                            <div><Picture {...post.cover} src={`/art/${post.slug}/day-05.webp`} finish="spray" /></div>
+                            <div><Picture {...post.cover} src={`/art/${post.slug}/day-05.webp`} /></div>
                             <div>
                                 <blockquote>{post.body[post.body.length - 1]}</blockquote>
-                                <p>The end of {post.title}, a {post.kind.toLowerCase()}. <a href={`/writes/${post.slug}`}>Read it from the start</a></p>
+                                <p>The last lines of {post.title}, a {post.kind.toLowerCase()} I wrote. <a href={`/writes/${post.slug}`}>Read all of it</a></p>
                             </div>
                         </article>
                     ))}
                 </section>
             </main>
             <footer id="contact" className="foot">
-                <div><Picture src="/art/dusk.webp" width={2400} height={1200} alt="" finish="spray" /></div>
+                <div><Picture src="/art/dusk.webp" width={2400} height={1200} alt="" /></div>
                 <address>
                     <a href={`mailto:${contact.email}`}>{contact.email}</a>
                     <a href={contact.github}>GitHub</a>
                     <a href={contact.instagram}>Instagram</a>
                     <a href="https://github.com/prashantchataut/ocr">Powered by Glyph OCR</a>
+                    <Stop />
                 </address>
             </footer>
         </>

@@ -1,6 +1,6 @@
 """Paint the skies and lay the Blender renders into them. Everything stays smooth here: the grain is added in the browser.
 
-usage: python art/compose.py kairos luminos retra nebians glamo
+usage: python art/compose.py grace dusk sky
 """
 import sys
 import numpy as np
@@ -75,51 +75,6 @@ def out(name, col, a, w, look=True):
     im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(SITE + name + '.webp', quality=82, method=6, alpha_quality=90)
     p = spray(col, a) if look else over(np.ones_like(col), col, a); p = Image.fromarray((np.clip(p, 0, 1) * 255).astype(np.uint8))
     p.resize((900, round(p.height * 900 / p.width)), Image.LANCZOS).save(RENDERS + 'look-' + name + '.png')
-
-def apex():
-    (im, a), (phone, pa) = ([layer[90:] for layer in render(n)] for n in ('apex', 'apex-phone')); h, w = a.shape; X, Y = grid(w, h); im = gaussian_filter(im, (1, 1, 0))
-    rock = ramp(np.clip((lum(im) - .30) / .62, 0, 1), [(0, '#0c1440'), (.18, '#1b2f9e'), (.42, '#4a63e0'), (.62, '#ff9d7e'), (.82, '#ffd0b4'), (1, '#fff3e6')])
-    a = a * (1 - ss(.70, .95, Y / h + (noise(w, h, 300, 4) - .5) * .16)); n = (noise(w, h, 260, 8) - .5) * .12
-    a = a * ss(.0, .13, X / w + n) * ss(.0, .13, 1 - X / w + n)
-    out('apex', over(rock, np.clip(phone * 1.1, 0, 1), pa), np.maximum(a, pa), 1300)
-
-def kairos():
-    w, h = 1500, 1300; X, Y = grid(w, h); t = Y / h + (noise(w, h, 600, 2, 3) - .5) * .12
-    f = ramp(t, [(0, '#2c3a94'), (.22, '#5b56b8'), (.42, '#a56bb6'), (.58, '#ea8f9e'), (.72, '#ffbf9b'), (.86, '#ffe6d2'), (1, '#ffffff')])
-    m = np.hypot(X - 330, Y - 300); f = over(f, rgb('#ffe9cf'), (1 - ss(84, 98, m)) * .96); f = over(f, rgb('#ffd3b8'), np.exp(-np.maximum(m - 90, 0) / 90) * .28)
-    c, ca = clouds(w, h, [(220, 1010, 1000, 300, 26), (1360, 990, 900, 380, 26)], seed=31, light=(-.8, -.5), tones=('#fff1e4', '#ffc7b8', '#c08ac4', '#6b62b4')); f = over(f, c, ca * .96)
-    im, a = place(*render('kairos'), w, h, 1.16, 760, 660); f = over(f, im, a)
-    c, ca = clouds(w, h, [(720, 1230, 1500, 300, 34), (140, 1250, 800, 260, 16), (1400, 1240, 800, 280, 16)], seed=47, light=(-.7, -.6), tones=('#fffaf4', '#ffdccf', '#dfb0d2', '#a58fd0')); f = over(f, c, ca)
-    out('kairos', f, patch(w, h, 6, .0, .05, .05) * (1 - ss(.84, .99, Y / h)), 1300)
-
-def luminos():
-    im, a = render('luminos'); h, w = a.shape; X, Y = grid(w, h)
-    f = ramp(Y / h, [(0, '#d9f0c8'), (.3, '#eef8cf'), (.6, '#fffbe0'), (1, '#ffffff')]); r = np.hypot(X - w * .73, Y - h * .16)
-    f = over(f, rgb('#fff6a8'), 1 - ss(70, 82, r)); f = over(f, rgb('#fff3a0'), np.exp(-np.maximum(r - 80, 0) / 150) * .6)
-    out('luminos', over(f, np.clip(im * 1.04, 0, 1), a), patch(w, h, 12, .02, .12, .12) * (1 - ss(.72, .99, Y / h + (noise(w, h, 260, 9) - .5) * .22)), 900, False)
-
-def retra():
-    w, h = 1500, 1270; X, Y = grid(w, h); t = Y / h * .7 + X / w * .3 + (noise(w, h, 700, 5, 3) - .5) * .4
-    f = ramp(t, [(0, '#9fe6c4'), (.3, '#cdf2dc'), (.52, '#fbeef2'), (.75, '#ffc2d8'), (1, '#ff9dc0')])
-    im, a = place(*render('retra'), w, h, 1.1, 745, 640); f = over(f, rgb('#7b5aa8'), gaussian_filter(np.roll(a, (74, 26), (0, 1)), 26) * .34)
-    d = np.hypot((X - 800 + (Y - 640) * .55) / 760, (Y - 640 - (X - 800) * .12) / 520) + (noise(w, h, 460, 15) - .5) * .5
-    fa = 1 - ss(.55, .98, d); al = a + fa * (1 - a)
-    out('retra', (im * a[..., None] + f * (fa * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al, 1300)
-
-def nebians():
-    # Dark edges are drawn in, or white books on a white page have no outline to engrave.
-    im, _ = render('nebians'); L = lum(im); h, w = L.shape; soft = gaussian_filter(L, 1.2)
-    edge = np.clip(np.hypot(*np.gradient(soft)) * 14 - .12, 0, 1)
-    L = np.clip((L - .05) / .80, 0, 1) ** 1.25; L = np.minimum(L, 1 - gaussian_filter(edge, .8) * .85)
-    L = 1 - (1 - L) * patch(w, h, 3, .0, .10, .08)
-    out('nebians', np.repeat(L[..., None], 3, 2), np.ones_like(L), 1500, False)
-
-def glamo():
-    w, h = 1500, 1270; X, Y = grid(w, h); t = Y / h + (noise(w, h, 700, 8, 3) - .5) * .26
-    f = ramp(t, [(0, '#fff1ee'), (.3, '#ffcfcd'), (.6, '#ff9aa6'), (.82, '#ffc6c4'), (1, '#ffffff')])
-    im, a = place(*render('glamo'), w, h, 1.16, 750, 640); f = over(f, rgb('#c4365a'), gaussian_filter(np.roll(a, (30, 60), (0, 1)), 30) * .3)
-    fa = ss(.10, .55, Y / h + (noise(w, h, 500, 25) - .5) * .5) * ss(.0, .16, X / w) * (1 - ss(.84, 1, X / w)); al = a + fa * (1 - a)
-    out('glamo', (im * a[..., None] + f * (fa * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al * (1 - ss(.74, .96, Y / h + (noise(w, h, 260, 19) - .5) * .12)), 1300)
 
 def grace():
     w, h = 1280, 1600; X, Y = grid(w, h); t = Y / h + (noise(w, h, 700, 6, 3) - .5) * .16; W, H = 640, 800

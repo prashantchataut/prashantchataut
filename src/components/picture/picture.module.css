@@ -11,7 +11,3 @@
 }
 
 .picture[data-painted='true'] .flat { visibility: hidden; }
-
-.app { opacity: 0; }
-.picture[data-app='true'] .app { opacity: 1; }
-.picture[data-app='true'] canvas { opacity: 0; }

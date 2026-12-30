@@ -42,7 +42,6 @@ export default function Reading({ slug, title, kind, body, cover, stills }: Prop
                                 {...cover}
                                 src={`/art/${slug}/${time}-00.webp`}
                                 reel={{ path: `/art/${slug}/${time}-`, count: stills }}
-                                finish="spray"
                             />
                         )}
                     </div>

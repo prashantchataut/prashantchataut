@@ -34,9 +34,9 @@ vec3 cloud(sampler2D bank, vec2 uv, vec3 col){
 /* Smoke from a pen stroke: the stored falloff, bent by moving air and broken into specks. */
 float smoke(sampler2D ink, vec2 px, vec2 j, float rough, float gone){
   vec2 air = vec2(n(px/70.+vec2(uTime*.10,3.)), n(px/70.+vec2(9.,uTime*.08)))-.5;
-  vec2 q = px + air*(7.+gone*120.) + j*(3.5+gone*46.) + vec2(-gone*gone*60., gone*gone*18.);
+  vec2 q = px + air*(11.+gone*120.) + j*(3.5+gone*200.) + vec2(-gone*gone*60., gone*gone*18.);
   float d = texture2D(ink, q/uSize).a;
-  return smoothstep(rough*.5+.10+gone*.62, rough*.5+.46+gone*.62, d);
+  return smoothstep(rough*.14+.22+gone*.62, rough*.14+.62+gone*.62, d);
 }
 
 float seg(vec2 p, vec2 a, vec2 b, float r0, float r1){
@@ -48,7 +48,7 @@ void main(){
   vec2 px = vec2(gl_FragCoord.x, uDpr*uSize.y-gl_FragCoord.y)/uDpr;
   vec4 r = texture2D(uNoise, (floor(gl_FragCoord.xy)+.5)/256.);
   vec4 s = texture2D(uNoise, (floor(gl_FragCoord.xy*.5)+vec2(91.5,37.5))/256.);
-  vec2 j = r.xy+s.xy-1.;
+  vec2 j = (r.xy+s.xy-1.)*.22;
 
   vec3 col = texture2D(uSky, cover(px+j*6., 1.)).rgb;
   col = cloud(uFar, cover(px + j*5. + vec2(sin(uTime*.021)*34., uScroll*.10), 1.06), col);
@@ -84,7 +84,7 @@ void main(){
   /* Paper comes up through the paint at the bottom. */
   float paper = smoothstep(.80,.985, px.y/uSize.y);
   col = mix(col, vec3(1.), smoothstep(r.w*.7, r.w*.7+.3, paper));
-  col += (r.w-.5)*.085*(1.-paper);
+  col += (r.w-.5)*.03*(1.-paper);
   gl_FragColor = vec4(col, 1.);
 }`;
 
