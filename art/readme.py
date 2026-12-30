@@ -11,7 +11,8 @@ CREAM, INK = '#fffaf0', '#1c1d26'
 SCENES = dict(
     glyph=('Glyph OCR', 800, 420, 8), kairos=('Kairos', 540, 600, -34), apex=('Apex LLM', 470, 690, -14), luminos=('Luminos', 700, 510, 0),
     retra=('Retra', 490, 670, -36), nebians=('NEBians', 480, 680, -26), glamo=('Glamo Nepal', 510, 690, 2))
-font = ImageFont.truetype('/tmp/art/fonts/print.ttf', 116); font.set_variation_by_axes([72, 400])
+font = ImageFont.truetype('/tmp/art/fonts/print.ttf', 128)
+font.set_variation_by_axes([{b'Optical Size': 72, b'Weight': 420}[a['name']] for a in font.get_variation_axes()])
 
 for name in sys.argv[1:] or SCENES:
     title, w, x, y = SCENES[name]; paths = sorted((FRAMES / name).glob('*.png')); fps, late, early, back = TIMING[name]
@@ -24,5 +25,5 @@ for name in sys.argv[1:] or SCENES:
     if early: times[0] += round(early * 1000)
     if back: times[-1] += round(late * 1000); order += order[-2:0:-1]; times += [ms] * (len(order) - len(times))
     out = SITE / f'assets/readme/{name}.webp'
-    sheets[0].save(out, save_all=True, append_images=[sheets[i] for i in order[1:]], duration=times, loop=0, quality=62, method=5, minimize_size=False)
+    sheets[0].save(out, save_all=True, append_images=[sheets[i] for i in order[1:]], duration=times, loop=0, quality=74, method=5, kmin=3, kmax=9)
     print(name, len(order), out.stat().st_size // 1024, 'KB')
