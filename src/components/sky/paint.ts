@@ -18,8 +18,10 @@ float n(vec2 p){
   return mix(mix(a,b,f.x), mix(c,d,f.x), f.y);
 }
 
-/* The painting is 2400 by 1500. Cover the hero, pinned to its bottom edge. */
+/* The painting is 2400 by 1500. Cover the hero, pinned to its bottom edge.
+   Short, wide windows sink it so the clouds stay below the name. */
 vec2 cover(vec2 px, float zoom){
+  px.y -= max(0., uSize.x*.625-uSize.y)*.85;
   float k = max(uSize.x/2400., uSize.y/1500.)*zoom;
   return vec2((px.x-uSize.x*.5)/(2400.*k)+.5, 1.-(uSize.y-px.y)/(1500.*k));
 }

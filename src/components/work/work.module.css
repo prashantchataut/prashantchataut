@@ -139,6 +139,10 @@
     .project[data-name] .text p { margin-top: 10px; font-size: 1.0625rem; }
     .project[data-name] .picture { margin-inline: calc(var(--edge) * -1); }
 
+    .text ul { column-gap: 16px; }
+    .text button { margin-right: 0; padding-inline: 16px; }
+    .text a, .text button { font-size: 1rem; }
+
     .project[data-name='luminos'] .picture {
         width: auto;
         margin-inline: calc(var(--edge) * -1);

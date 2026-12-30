@@ -15,7 +15,7 @@ const PEN = (w: number) => Math.max(6, Math.min(15, w * 0.0105));
 function nameBox(w: number, h: number): Box {
     return w < 720
         ? { x: w * 0.06, y: h * 0.2, w: w * 0.88, h: h * 0.26 }
-        : { x: w * 0.1, y: h * 0.11, w: w * 0.66, h: h * 0.36 };
+        : { x: Math.max(w * 0.09, (w - 1400) / 2 + 64), y: h * 0.11, w: Math.min(w * 0.66, 1080), h: h * 0.36 };
 }
 
 export default function Sky() {
@@ -278,7 +278,7 @@ export default function Sky() {
                 </p>
             )}
             <div className={styles.words}>
-                <h1><span>I’m Prashant Chataut.</span> I build AI models at Consica Labs, and apps of my own.</h1>
+                <h1><span>I’m Prashant Chataut.</span> I build AI models at Consica&nbsp;Labs, and apps of my own.</h1>
                 <div className={styles.invite}>
                     <p role="status">{read ? `Glyph read “${read.text}”.` : message}</p>
                     <button type="button" onClick={() => arm(!armed)} aria-pressed={armed}>{armed ? 'Stop writing' : 'Write in the sky'}</button>
