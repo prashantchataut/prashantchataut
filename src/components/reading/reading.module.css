@@ -120,6 +120,8 @@
     .words header { min-height: 0; padding: 12px 0 96px; }
     .words h1 { font-size: 5rem; }
     .stanza { min-height: 44svh; font-size: min(1.375rem, 4.6vw); }
+    /* Short enough that the last stanza stops below the window, not behind it. */
+    .words footer { min-height: 27svh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

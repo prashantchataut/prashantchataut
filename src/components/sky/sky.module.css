@@ -57,7 +57,7 @@
 }
 
 .words h1 {
-    max-width: 23ch;
+    max-width: 16.5em;
     font-size: clamp(2.125rem, 1.1rem + 3vw, 3.875rem);
     line-height: 1.06;
     letter-spacing: -0.022em;
