@@ -1,83 +1,70 @@
-<a href="https://knowprashant.vercel.app"><img src="assets/readme/sky.webp" width="100%" alt="The name Prashant written in cloud across a blue sky."></a>
+<a href="https://knowprashant.vercel.app"><img src="assets/readme/sky.webp" width="100%" alt="A small red plane writes Prashant in smoke across a blue sky."></a>
 
-I build AI models at Consica Labs, and apps of my own. On [my site](https://knowprashant.vercel.app) you can write a word in the sky and Glyph, my handwriting model, will read it.
+I'm Prashant Chataut. I build AI models and apps. If you open [my site](https://knowprashant.vercel.app) and write a word in the sky, a model I built will try to read it.
 
 [Email](mailto:prashantchataut8@gmail.com) · [Instagram](https://instagram.com/prashantchataut_)
 
-### Glyph
+<br>
 
-A model that reads Nepali and English, printed or handwritten. It's 9 MB, so it runs in a browser tab and your pages never leave it. Built with Nikit Hamal at Consica Labs.
+<a href="https://ai.consicalabs.com/playground/?model=glyph"><img src="assets/readme/glyph.webp" width="100%" alt="Glyph OCR. The handwritten words “can you read this?” stand up off a sheet of paper as printed letters."></a>
 
-[Try it on a page](https://prashantchataut.github.io/ocr/) · [Model card](https://huggingface.co/NikitHamal/glyph-ocr) · [Source](https://github.com/prashantchataut/ocr)
+Give it a photo of a page and it types out what's written there, in Nepali or English, printed or by hand. The model is 9 MB and runs in your browser. I built it with Nikit Hamal at Consica Labs.
+
+[Try it in the playground](https://ai.consicalabs.com/playground/?model=glyph) · [Model card](https://huggingface.co/NikitHamal/glyph-ocr) · [Source](https://github.com/prashantchataut/ocr)
 
 <br>
 
-<img src="assets/readme/kairos.webp" align="right" width="36%" alt="A blue mailbox above the clouds at dusk, with a sealed letter inside.">
+<a href="https://github.com/prashantchataut/Kairos"><img src="assets/readme/kairos.webp" width="100%" alt="Kairos. A sealed letter floats out of a blue mailbox."></a>
 
-### Kairos
-
-An Android app with a word and a thought for each day, chosen from what you save and skip. You can also write letters to yourself and pick the day they open.
+An Android app that gives you one word and one quote a day. Tell it a word was too easy and the next ones get harder. It also keeps letters you write to yourself, sealed until the day you choose.
 
 [Watch the film](https://drive.google.com/file/d/1_NoA7pZXYgWQ87At6mw-GQxNafWlFywB/view?usp=sharing) · [Source](https://github.com/prashantchataut/Kairos)
 
-<br clear="both">
+<br>
 
-<img src="assets/readme/apex.webp" align="right" width="36%" alt="A phone running Apex LLM, standing on the summit of a mountain.">
+<a href="https://prashantchataut.github.io/apex-llm-android/"><img src="assets/readme/apex.webp" width="100%" alt="Apex LLM. A chat bubble, a document and a slide come out of a phone."></a>
 
-### Apex LLM
-
-Runs language models on an Android phone with no connection. It makes PDFs and PowerPoint files too, and takes your own key if you want a cloud model. The core is Rust.
+Runs language models on an Android phone, even in airplane mode. Ask for a PDF or a slide deck and you get the file. The part that runs the models is Rust.
 
 [Website](https://prashantchataut.github.io/apex-llm-android/) · [Download](https://github.com/prashantchataut/apex-llm-android/releases/latest) · [Source](https://github.com/prashantchataut/apex-llm-android)
 
-<br clear="both">
+<br>
 
-<img src="assets/readme/luminos.webp" align="right" width="36%" alt="Block hills and trees in morning sun, made of coloured tiles.">
+<a href="https://prashantchataut.github.io/Luminos/"><img src="assets/readme/luminos.webp" width="100%" alt="Luminos. A floating island builds itself out of blocks and lights its lamps."></a>
 
-### Luminos
-
-A light Minecraft launcher written in Rust. It has its own Fabric client, a Modrinth mod library, a HUD editor and a wardrobe for skins and capes.
+A Minecraft launcher for Windows, written in Rust. You can install mods from Modrinth, drag the HUD to where you want it, and try on skins and capes before you play.
 
 [Website](https://prashantchataut.github.io/Luminos/) · [Source](https://github.com/prashantchataut/Luminos)
 
-<br clear="both">
+<br>
 
-<img src="assets/readme/retra.webp" align="right" width="36%" alt="Mochi, a round pink fruit, jumping out of a lilac handheld that is running Mochi Hop.">
+<a href="https://github.com/prashantchataut/Retra"><img src="assets/readme/retra.webp" width="100%" alt="Retra. Mochi, a round pink fruit, bounces on a lilac handheld."></a>
 
-### Retra
-
-A Game Boy Advance emulator for Android. I wrote the C++ core, a ROM patcher, and Mochi Hop, the game that comes with it. Still in development.
+A Game Boy Advance emulator for Android. I wrote the emulator core in C++, and a game to go with it called Mochi Hop. The pink one is Mochi. It isn't finished yet.
 
 [Source](https://github.com/prashantchataut/Retra)
 
-<br clear="both">
+<br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/nebians-dark.webp">
-  <img src="assets/readme/nebians.webp" align="right" width="36%" alt="An engraving of an open book on a stack of books, with loose notes around it.">
-</picture>
+<a href="https://nebians.consica.com.np/"><img src="assets/readme/nebians.webp" width="100%" alt="NEBians. A stack of coloured books hops, and a page turns."></a>
 
-### NEBians
-
-Notes, textbooks, past papers and a forum for students and teachers, on the web and Android. I'm one of its developers.
+Notes, textbooks, past papers and a forum for students and their teachers, on the web and on Android. I'm one of its developers.
 
 [Website](https://nebians.consica.com.np/) · [Google Play](https://play.google.com/store/apps/details?id=com.neb.ians)
 
-<br clear="both">
+<br>
 
-<img src="assets/readme/glamo.webp" align="right" width="36%" alt="Three lipsticks in pink light.">
+<a href="https://www.glamonepal.com/"><img src="assets/readme/glamo.webp" width="100%" alt="Glamo Nepal. Three lipsticks twist up and down in turn."></a>
 
-### Glamo Nepal
-
-Client work for a cosmetics shop. I built the online store, the till they use at the counter, and the admin that runs both.
+A cosmetics shop. I built their online store, the till at their counter, and the admin they run both from.
 
 [Website](https://www.glamonepal.com/)
 
-<br clear="both">
+<br>
 
 ### This repo
 
-The source of [knowprashant.vercel.app](https://knowprashant.vercel.app), in Next.js and TypeScript. The scenes are modelled in Blender by [`art/scenes.py`](art/scenes.py) and finished by [`art/compose.py`](art/compose.py). The spray, tiles and engraving are drawn in the browser by WebGL shaders.
+The source of [knowprashant.vercel.app](https://knowprashant.vercel.app), in Next.js and TypeScript. Every object is modelled and animated in Blender by [`art/scenes.py`](art/scenes.py), then encoded by [`art/film.py`](art/film.py). The browser cuts out the background, so the films sit on the page's own colour.
 
 ```bash
 npm install
