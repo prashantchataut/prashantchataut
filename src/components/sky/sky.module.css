@@ -1,151 +1,98 @@
-.canvas {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100lvh;
-    background: linear-gradient(#19519c, #b0d7e6 80%, #b9bc5f 88%);
-}
-
 .hero {
     position: relative;
     height: 100svh;
-    min-height: 560px;
-    color: #fff;
+    min-height: 600px;
     overflow: hidden;
+    background: linear-gradient(#2f6fd6, #86b4f0 42%, #f0d9ea 66%, #fff 84%);
 }
+
+.canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 500ms ease-out;
+}
+
+.canvas[data-painted='true'] { opacity: 1; }
 
 .sky {
     position: absolute;
-    inset: 0;
+    inset: 0 0 24%;
     cursor: crosshair;
     touch-action: pan-y pinch-zoom;
     user-select: none;
     -webkit-user-select: none;
 }
 
-.sky[data-armed='true'] {
-    touch-action: none;
-}
-
-.plane {
-    position: absolute;
-    top: -20px;
-    left: -24px;
-    width: 48px;
-    height: 40px;
-    pointer-events: none;
-    transform: translate3d(-80px, 0, 0);
-    will-change: transform;
-}
-
-.who {
-    position: absolute;
-    top: 28px;
-    left: var(--edge);
-    width: max-content;
-    font-size: clamp(1.375rem, 0.9rem + 1.25vw, 2rem);
-    line-height: 1.22;
-    pointer-events: none;
-}
-
-.nav {
-    position: absolute;
-    top: 22px;
-    right: calc(var(--edge) - 12px);
-    display: flex;
-}
-
-.nav a {
-    padding: 10px 12px;
-    font-size: 1.125rem;
-    line-height: 24px;
-    text-decoration: none;
-}
-
-.nav a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-}
+.sky[data-armed='true'] { touch-action: none; }
 
 .read {
     position: absolute;
     translate: -50% -52%;
+    font-family: var(--serif);
     line-height: 1.1;
+    letter-spacing: -0.02em;
     white-space: nowrap;
+    color: #fff;
     pointer-events: none;
-    animation: condense 900ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: condense 900ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @keyframes condense {
-    from { opacity: 0; filter: blur(14px); letter-spacing: 0.08em; }
+    from { opacity: 0; filter: blur(14px); letter-spacing: 0.06em; }
 }
 
-.invite {
+.words {
     position: absolute;
-    left: var(--edge);
-    bottom: 26%;
+    inset: auto var(--edge) clamp(20px, 4.6svh, 48px);
     display: grid;
-    max-width: 34ch;
-    font-size: 1.1875rem;
-    line-height: 1.4;
-    color: #10243b;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15.5rem);
+    gap: 24px 48px;
+    align-items: end;
+    max-width: var(--page);
+    margin-inline: auto;
     pointer-events: none;
 }
 
+.words h1 {
+    max-width: 21ch;
+    font-size: clamp(2.125rem, 1.1rem + 3vw, 3.875rem);
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+}
+
 .invite p {
-    grid-area: 1 / 1;
-    transition: opacity 200ms;
+    min-height: 3lh;
+    font-size: 1.0625rem;
+    line-height: 1.45;
 }
 
-.invite p[data-hidden='true'] {
-    opacity: 0;
-}
-
-.invite button {
-    display: none;
-}
-
-.spoken {
-    position: absolute;
-    clip-path: inset(50%);
-}
+.invite button { display: none; }
 
 @media (pointer: coarse) {
     .invite button {
         display: block;
-        justify-self: start;
-        margin-top: 14px;
+        margin-top: 12px;
         min-height: 48px;
-        padding: 0 20px;
+        padding: 0 22px;
         border-radius: 24px;
-        background: #10243b;
+        background: var(--ink);
         color: #fff;
         pointer-events: auto;
     }
 }
 
 @media (max-width: 719px) {
-    .who {
-        top: 72px;
-
-        font-size: min(5.5vw, 1.5rem);
+    .sky { bottom: 42%; }
+    .words {
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
-
-    .nav {
-        top: 12px;
-        right: auto;
-        left: calc(var(--edge) - 12px);
-    }
-
-    .invite {
-        right: var(--edge);
-        bottom: 21%;
-        font-size: 1.0625rem;
-    }
+    .invite p { min-height: 2lh; max-width: 34ch; font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .plane { display: none; }
     .read { animation: none; }
 }

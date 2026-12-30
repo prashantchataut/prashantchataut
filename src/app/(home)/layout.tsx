@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Tiro_Devanagari_Hindi } from 'next/font/google';
+import { Instrument_Sans, Newsreader, Tiro_Devanagari_Hindi } from 'next/font/google';
 import './home.css';
 
-// Glyph reads Nepali as well as English, so the typeface has to be able to answer in both.
-const tiro = Tiro_Devanagari_Hindi({ weight: '400', style: ['normal', 'italic'], subsets: ['latin', 'devanagari'], variable: '--tiro', display: 'swap' });
+const serif = Newsreader({ subsets: ['latin'], axes: ['opsz'], style: ['normal', 'italic'], variable: '--newsreader', display: 'swap' });
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--instrument', display: 'swap' });
+// Glyph reads Nepali too, so there has to be a face to print it in.
+const nepali = Tiro_Devanagari_Hindi({ weight: '400', subsets: ['devanagari'], variable: '--tiro', display: 'swap', preload: false });
 
 const url = 'https://knowprashant.vercel.app';
-const description = 'Prashant Chataut builds AI models at Consica Labs, and apps of his own: Kairos, Retra, Luminos and Apex LLM.';
+const description = 'Prashant Chataut builds AI models at Consica Labs, and apps of his own: Kairos, Apex LLM, Luminos and Retra.';
 
 export const metadata: Metadata = {
     metadataBase: new URL(url),
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     alternates: { canonical: url },
 };
 
-export const viewport: Viewport = { themeColor: '#19519c' };
+export const viewport: Viewport = { themeColor: '#2f6fd6' };
 
 const person = {
     '@context': 'https://schema.org',
@@ -33,7 +35,7 @@ const person = {
 
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={tiro.variable}>
+        <html lang="en" className={`${serif.variable} ${sans.variable} ${nepali.variable}`}>
             <body>
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
                 {children}
