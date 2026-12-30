@@ -86,10 +86,10 @@ def kairos():
     w, h = 1500, 1300; X, Y = grid(w, h); t = Y / h + (noise(w, h, 600, 2, 3) - .5) * .12
     f = ramp(t, [(0, '#2c3a94'), (.22, '#5b56b8'), (.42, '#a56bb6'), (.58, '#ea8f9e'), (.72, '#ffbf9b'), (.86, '#ffe6d2'), (1, '#ffffff')])
     m = np.hypot(X - 330, Y - 300); f = over(f, rgb('#ffe9cf'), (1 - ss(84, 98, m)) * .96); f = over(f, rgb('#ffd3b8'), np.exp(-np.maximum(m - 90, 0) / 90) * .28)
-    c, ca = clouds(w, h, [(260, 1010, 1000, 250, 60), (1330, 980, 900, 330, 64)], seed=31, light=(-.8, -.5), tones=('#fff1e4', '#ffc7b8', '#c08ac4', '#6b62b4')); f = over(f, c, ca * .96)
+    c, ca = clouds(w, h, [(220, 1010, 1000, 300, 26), (1360, 990, 900, 380, 26)], seed=31, light=(-.8, -.5), tones=('#fff1e4', '#ffc7b8', '#c08ac4', '#6b62b4')); f = over(f, c, ca * .96)
     im, a = place(*render('kairos'), w, h, 1.16, 760, 660); f = over(f, im, a)
-    c, ca = clouds(w, h, [(700, 1230, 1500, 250, 90), (120, 1240, 800, 200, 40), (1420, 1240, 800, 230, 40)], seed=47, light=(-.7, -.6), tones=('#fffaf4', '#ffdccf', '#dfb0d2', '#a58fd0')); f = over(f, c, ca)
-    out('kairos', f, patch(w, h, 6, .04, .07, .09) * (1 - ss(.86, .99, Y / h)), 1300)
+    c, ca = clouds(w, h, [(720, 1230, 1500, 300, 34), (140, 1250, 800, 260, 16), (1400, 1240, 800, 280, 16)], seed=47, light=(-.7, -.6), tones=('#fffaf4', '#ffdccf', '#dfb0d2', '#a58fd0')); f = over(f, c, ca)
+    out('kairos', f, patch(w, h, 6, .0, .05, .05) * (1 - ss(.84, .99, Y / h)), 1300)
 
 def luminos():
     im, a = render('luminos'); h, w = a.shape; X, Y = grid(w, h)
@@ -101,7 +101,9 @@ def retra():
     w, h = 1500, 1270; X, Y = grid(w, h); t = Y / h * .7 + X / w * .3 + (noise(w, h, 700, 5, 3) - .5) * .4
     f = ramp(t, [(0, '#9fe6c4'), (.3, '#cdf2dc'), (.52, '#fbeef2'), (.75, '#ffc2d8'), (1, '#ff9dc0')])
     im, a = place(*render('retra'), w, h, 1.1, 745, 640); f = over(f, rgb('#7b5aa8'), gaussian_filter(np.roll(a, (74, 26), (0, 1)), 26) * .34)
-    out('retra', over(f, im, a), patch(w, h, 15, .05, .13, .13), 1300)
+    d = np.hypot((X - 800 + (Y - 640) * .55) / 760, (Y - 640 - (X - 800) * .12) / 520) + (noise(w, h, 460, 15) - .5) * .5
+    fa = 1 - ss(.55, .98, d); al = a + fa * (1 - a)
+    out('retra', (im * a[..., None] + f * (fa * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al, 1300)
 
 def nebians():
     im, a = render('nebians'); h, w = a.shape; L = np.clip((lum(im) - .06) / .84, 0, 1); L = 1 - (1 - L) * patch(w, h, 3, .0, .10, .08)
@@ -111,7 +113,8 @@ def glamo():
     w, h = 1500, 1270; X, Y = grid(w, h); t = Y / h + (noise(w, h, 700, 8, 3) - .5) * .26
     f = ramp(t, [(0, '#fff1ee'), (.3, '#ffcfcd'), (.6, '#ff9aa6'), (.82, '#ffc6c4'), (1, '#ffffff')])
     im, a = place(*render('glamo'), w, h, 1.16, 750, 640); f = over(f, rgb('#c4365a'), gaussian_filter(np.roll(a, (30, 60), (0, 1)), 30) * .3)
-    out('glamo', over(f, im, a), patch(w, h, 25, .05, .11, .12) * (1 - ss(.74, .96, Y / h + (noise(w, h, 260, 19) - .5) * .12)), 1300)
+    fa = ss(.10, .55, Y / h + (noise(w, h, 500, 25) - .5) * .5) * ss(.0, .16, X / w) * (1 - ss(.84, 1, X / w)); al = a + fa * (1 - a)
+    out('glamo', (im * a[..., None] + f * (fa * (1 - a))[..., None]) / np.maximum(al, 1e-3)[..., None], al * (1 - ss(.74, .96, Y / h + (noise(w, h, 260, 19) - .5) * .12)), 1300)
 
 def dusk():
     w, h = 2400, 1200; X, Y = grid(w, h); t = Y / h + (noise(w, h, 900, 13, 3) - .5) * .10

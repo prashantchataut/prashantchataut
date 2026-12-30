@@ -155,10 +155,10 @@ def luminos():
     def cube(x, y, z, m):
         if m.name not in me: me[m.name] = (m, [])
         me[m.name][1].append((x, y, z))
-    def h(x, y): return round(2.3 + 2.6 * noise.noise(Vector((x * .11 + .3, y * .11 + 2.2, 0))) + 1.9 * noise.noise(Vector((x * .05, y * .06, 4))) + max(0, y - 6) * .22)
-    trees = [(-9, 3), (-4, 9), (3, 5), (9, 8), (13, 3), (-15, 9), (6, 13), (-8, 15), (1, 17), (15, 15), (-3, -4), (-16, -2), (17, -3)]
-    for x in range(-22, 23):
-        for y in range(-7, 24):
+    def h(x, y): return round(1.1 + 3.0 * noise.noise(Vector((x * .11 + .3, y * .11 + 2.2, 0))) + 1.9 * noise.noise(Vector((x * .05, y * .06, 4))) + max(0, y - 22) * .30 * (.55 + noise.noise(Vector((x * .06, 7, 0)))))
+    trees = [(-19, 6), (-15, 1), (-22, 14), (-9, 20), (14, 4), (20, 12), (24, 3), (8, 26), (-30, 24), (30, 27), (1, 33), (-14, 36), (17, 38), (-4, 7), (35, 14), (-37, 9)]
+    for x in range(-46, 47):
+        for y in range(-14, 58):
             t = h(x, y)
             for z in range(max(-2, t - 3), t + 1): cube(x, y, z, random.choice(grass) if z == t and t > 0 else dirt)
             if t < 1: cube(x, y, .35, water)
@@ -178,7 +178,7 @@ def luminos():
         o = bpy.data.meshes.new('v'); o.from_pydata(v, [], f); o.update(); o.materials.append(m)
         S.collection.objects.link(bpy.data.objects.new('v', o))
     world((.62, .8, 1), .75); sun((.72, .35, -.5), 5.2, '#ffe39a', .03)
-    cam((-7, -33, 19), (0, 7, 3.2), 52, 1700, 850)
+    cam((-5, -36, 11.5), (0, 14, 7.2), 40, 1700, 850)
 
 def mochi(loc, k, rot):
     skin = mat('#ff9dba', .42, sss=.35, coat=.25); ink = mat('#4a1f3a', .5); green = mat('#57b85c', .5); blush = mat('#ff6f98', .7)
@@ -213,7 +213,7 @@ def nebians():
     clay, page, deep = mat('#c9c9c9', .8), mat('#f6f6f6', .9), mat('#5d5d5d', .7)
     z = 0
     def book(w, d, t, z, a, cover, x=0, y=0):
-        g = [box(w, d, .05, (0, 0, .025), m=cover, r=.012), box(w, d, .05, (0, 0, t - .025), m=cover, r=.012), box(.06, d, t, (-w / 2 + .03, 0, t / 2), m=cover, r=.02)]
+        g = [box(w, d, .05, (0, 0, .025), m=cover, r=.012), box(w, d, .05, (0, 0, t - .025), m=cover, r=.012), box(.06, d + .008, t + .008, (-w / 2 + .026, 0, t / 2), m=cover, r=.012)]
         n = max(6, int(t / .028))
         for i in range(n):
             j = random.uniform(-.012, .012); g.append(box(w - .14, d - .12, .015, (.02 + j, j, .06 + (t - .12) * i / (n - 1)), m=page, r=0))
