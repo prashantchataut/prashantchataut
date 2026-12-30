@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, Newsreader, Tiro_Devanagari_Hindi } from 'next/font/google';
 import './globals.css';
 
-const serif = Newsreader({ subsets: ['latin'], axes: ['opsz'], style: ['normal', 'italic'], variable: '--newsreader', display: 'swap' });
+// Next has no fallback metrics for Newsreader, so Georgia stands in unadjusted.
+const serif = Newsreader({ subsets: ['latin'], axes: ['opsz'], style: ['normal', 'italic'], variable: '--newsreader', display: 'swap', adjustFontFallback: false, fallback: ['Georgia'] });
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--instrument', display: 'swap' });
 // Glyph reads Nepali too, so there has to be a face to print it in.
 const nepali = Tiro_Devanagari_Hindi({ weight: '400', subsets: ['devanagari'], variable: '--tiro', display: 'swap', preload: false });

@@ -79,7 +79,6 @@ export const work: Work[] = [
         about: 'Client work for a cosmetics shop. I built the online store, the till they use at the counter, and the admin that runs both.',
         links: [
             { label: 'Website', href: 'https://www.glamonepal.com/' },
-            { label: 'Source', href: 'https://github.com/prashantchataut/glamo-nepal' },
         ],
         picture: { width: 1500, height: 1270, finish: 'spray', alt: 'Three lipsticks in pink light.' },
         screens: { show: 'See the store', alt: 'The Glamo Nepal storefront.' },

@@ -136,6 +136,7 @@
     }
 
     .project[data-name] .text { display: block; margin-top: 8px; }
+    .project[data-name='glyph'] .text { margin-top: 36px; }
     .project[data-name] .text p { margin-top: 10px; font-size: 1.0625rem; }
     .project[data-name] .picture { margin-inline: calc(var(--edge) * -1); }
 
