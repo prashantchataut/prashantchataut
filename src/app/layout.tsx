@@ -1,126 +1,46 @@
-import type { Metadata } from 'next';
-import { Sora, Libre_Baskerville, Pixelify_Sans } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Instrument_Sans, Newsreader, Tiro_Devanagari_Hindi } from 'next/font/google';
 import './globals.css';
-import './bloom.css';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
-import { CursorButterflies } from '@/components/garden/Butterflies';
 
-const pixelify = Pixelify_Sans({ subsets: ['latin'], variable: '--font-pixel', display: 'swap' });
+// Next has no fallback metrics for Newsreader, so Georgia stands in unadjusted.
+const serif = Newsreader({ subsets: ['latin'], axes: ['opsz'], style: ['normal', 'italic'], variable: '--newsreader', display: 'swap', adjustFontFallback: false, fallback: ['Georgia'] });
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--instrument', display: 'swap' });
+// Glyph reads Nepali too, so there has to be a face to print it in.
+const nepali = Tiro_Devanagari_Hindi({ weight: '400', subsets: ['devanagari'], variable: '--tiro', display: 'swap', preload: false });
 
-const sora = Sora({
-    subsets: ['latin'],
-    variable: '--font-sans',
-    display: 'swap',
-});
-
-const libreBaskerville = Libre_Baskerville({
-    weight: ['400', '700'],
-    subsets: ['latin'],
-    variable: '--font-serif',
-    display: 'swap',
-});
+const url = 'https://knowprashant.vercel.app';
+const description = 'Prashant Chataut builds AI models and apps: Glyph OCR, Kairos, Apex LLM, Luminos and Retra.';
+const card = { url: '/og/home.jpg', width: 1200, height: 630, alt: 'Prashant written in smoke across a blue sky, above a bank of clouds.' };
 
 export const metadata: Metadata = {
-    metadataBase: new URL('https://knowprashant.vercel.app'),
-    title: 'Prashant Chataut',
-    description:
-        'Prashant Chataut builds NEBians, Kairos, Retra, Luminos, and Apex LLM from Nepal. Apps, client work, and writing from Nepal.',
-    keywords: [
-        'Prashant Chataut',
-        'NEBians',
-        'Retra',
-        'Kairos',
-        'developer Nepal',
-        'study platform',
-    ],
+    metadataBase: new URL(url),
+    title: { default: 'Prashant Chataut', template: '%s by Prashant Chataut' },
+    description,
     authors: [{ name: 'Prashant Chataut' }],
-    creator: 'Prashant Chataut',
-    icons: { icon: '/favicon-pixel.svg' },
-    openGraph: {
-        title: 'Prashant Chataut',
-        description: 'Developer from Nepal. I make apps to solve things that matter to me.',
-        url: 'https://knowprashant.vercel.app',
-        siteName: 'Prashant Chataut',
-        type: 'website',
-        locale: 'en',
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Prashant Chataut',
-        description: 'Developer from Nepal. I make apps to solve things that matter to me.',
-    },
-    alternates: {
-        canonical: 'https://knowprashant.vercel.app',
-    },
+    icons: { icon: '/icon.svg' },
+    openGraph: { title: 'Prashant Chataut', description, url, siteName: 'Prashant Chataut', type: 'website', locale: 'en', images: [card] },
+    twitter: { card: 'summary_large_image', title: 'Prashant Chataut', description, images: [card] },
+    alternates: { canonical: './' },
 };
 
-export default function RootLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
-    const jsonLd = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'WebSite',
-                '@id': 'https://knowprashant.vercel.app/#website',
-                url: 'https://knowprashant.vercel.app',
-                name: 'Prashant Chataut',
-                description:
-                    'Prashant Chataut builds NEBians, Kairos, Retra, Luminos, and Apex LLM from Nepal.',
-            },
-            {
-                '@type': 'Person',
-                '@id': 'https://knowprashant.vercel.app/#person',
-                name: 'Prashant Chataut',
-                url: 'https://knowprashant.vercel.app',
-                sameAs: [
-                    'https://github.com/prashantchataut',
-                    'https://instagram.com/prashantchataut_',
-                ],
-                jobTitle: 'Developer',
-                description: 'Builds NEBians, Kairos, Retra, Luminos, and Apex LLM from Nepal.',
-                knowsAbout: [
-                    'Mobile Development',
-                    'Product Design',
-                    'Education Technology',
-                    'Android',
-                    'React Native',
-                ],
-            },
-            {
-                '@type': 'SoftwareApplication',
-                name: 'NEBians',
-                applicationCategory: 'EducationalApplication',
-                operatingSystem: 'Android, Web',
-                description:
-                    'Study notes, past papers, and forums for students, teachers, and institutes.',
-                url: 'https://nebians.consica.com.np/',
-                offers: {
-                    '@type': 'Offer',
-                    price: '0',
-                    priceCurrency: 'USD',
-                },
-            },
-        ],
-    };
+export const viewport: Viewport = { themeColor: '#2f6fd6' };
 
+const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Prashant Chataut',
+    url,
+    jobTitle: 'Model builder',
+    worksFor: { '@type': 'Organization', name: 'Consica Labs', url: 'https://ai.consicalabs.com/' },
+    sameAs: ['https://github.com/prashantchataut', 'https://instagram.com/prashantchataut_'],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" suppressHydrationWarning className={`${sora.variable} ${libreBaskerville.variable} ${pixelify.variable}`}>
-            <head>
-                <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})()` }} />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            </head>
-            <body className="antialiased">
-                <a href="#main-content" className="skip-to-content">Skip to content</a>
-                    <CursorButterflies />
-                    <Header />
-                    <main id="main-content" className="relative z-10 min-h-screen">
-                        {children}
-                    </main>
-                    <Footer />
+        <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${nepali.variable}`}>
+            <body>
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+                {children}
             </body>
         </html>
     );

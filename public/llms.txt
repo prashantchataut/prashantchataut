@@ -1,13 +1,18 @@
 # Prashant Chataut
 
-Prashant builds apps and writes from Nepal.
+Builds AI models and apps.
 
-## Projects
-- [NEBians](https://nebians.consica.com.np/): Study resources and conversations for students and teachers.
-- [Kairos](https://github.com/prashantchataut/Kairos): Words, thoughts, affirmations, and letters to a future self.
-- [Retra](https://github.com/prashantchataut/Retra): An Android Game Boy Advance emulator with its own engine, patcher, and original game.
-- [Luminos](https://prashantchataut.github.io/Luminos/): A light Minecraft launcher with a built-in performance stack and a first-party Fabric client, written in Rust.
-- [Apex LLM](https://prashantchataut.github.io/apex-llm-android/): Private AI on Android. Offline GGUF models, PDF and math studio, PowerPoint export and voice, with a Rust core.
+## Work
+- [Glyph OCR](https://ai.consicalabs.com/playground/?model=glyph): Reads Nepali and English from a photo of a page, printed or handwritten. The model is 9 MB and runs in the browser. Built with Nikit Hamal at Consica Labs. [Source](https://github.com/prashantchataut/ocr), [model card](https://huggingface.co/NikitHamal/glyph-ocr).
+- [Kairos](https://github.com/prashantchataut/Kairos): An Android app with one word and one quote a day, and letters to yourself that stay sealed until a day you choose.
+- [Apex LLM](https://prashantchataut.github.io/apex-llm-android/): Runs language models on an Android phone without a connection, and makes PDFs and slide decks. Rust core.
+- [Luminos](https://prashantchataut.github.io/Luminos/): A Minecraft launcher for Windows, written in Rust.
+- [Retra](https://github.com/prashantchataut/Retra): A Game Boy Advance emulator for Android with its own C++ core and an original game, Mochi Hop. Not finished yet.
+- [NEBians](https://nebians.consica.com.np/): Notes, textbooks, past papers and a forum for students and their teachers. Prashant is one of its developers.
+- [Glamo Nepal](https://www.glamonepal.com/): Online store, counter till and admin for a cosmetics shop.
 
 ## Writing
 - [Grace](https://knowprashant.vercel.app/writes/grace): A poem.
+
+## Contact
+- prashantchataut8@gmail.com

@@ -2,16 +2,11 @@
 
 When Prashant asks to add a piece, make the whole reading experience without waiting for a second request.
 
-1. Preserve supplied writing exactly unless asked to edit it. Add the piece and metadata to `src/data/posts.ts`.
-2. Read the piece and choose a specific visual and motion idea from it. Make a distinct cover in both themes and a reading environment that belongs to this piece, not a stock image or the same generic effect with another color.
-3. Add purposeful in-page motion. Extend `ReadingAtmosphere` with a suitable particle shape, movement, and, where meaningful, interaction with the actual text. Its existing petal collision code uses text-line rectangles and can be adapted. Make pointer interaction optional; the experience should also work without a mouse.
-4. Respect reduced motion and readable contrast. Do not cover the text or interfere with selection, touch, navigation, or screen readers. Bound particle counts and clean up animation frames and listeners.
-5. Preview desktop and mobile in both themes, test the full reading page, scrolling, keyboard navigation and theme persistence. Avoid em dashes, filler, and invented personal details. Keep custom art intentional and editable.
-
-## Marginalia
-
-Each passage gets one hand-drawn line illustration in the margin, chosen from what that passage says (`src/components/reading/MarginArt.tsx`). Add a set keyed by the post `theme`, with one drawing per passage, in order. Draw with organic strokes (a feather, a bottle, a rabbit), not circles, squares or triangles. Strokes draw themselves when scrolled into view and every animation has a reduced-motion fallback. Set the `--art-ink` and `--art-accent` tokens for the theme in `bloom.css`.
-
-## Share cards
-
-Each piece gets its own social card at `/writes/<slug>/og.jpg` (see `src/app/writes/[slug]/og.jpg/route.ts` and `coverCard` in `src/lib/og.tsx`). It is the piece's cover art with the title set in the open space beside it. For a new piece, export its day cover as a 1200x630 JPEG into `src/assets/og/` and add its ink colour in the route. Cards are JPEG so they stay under the roughly 300KB that WhatsApp expects.
+1. Preserve supplied writing exactly unless asked to edit it. Add the piece to `src/data/posts.ts`.
+2. Read the piece and pick one thing in it that can change over its length. In Grace it is the window: open at the title, shut by the last line. Do not reuse the window for another piece.
+3. Make that thing as a run of stills in both day and night versions. Model it in `art/scenes.py`, put the sky or background behind it in `art/compose.py`, and save to `public/art/<slug>/day-00.webp`, `night-00.webp` and on. Keep the stills smooth. The browser adds a fine grain.
+4. `src/components/reading/Reading.tsx` plays the stills as the page scrolls. The pointer already blows the picture about. Change either if the piece asks for something else.
+5. Give the title its own entrance. Grace blows in from the side.
+6. Make a 1200 by 630 share card at `public/og/<slug>.jpg`, under 300 KB so WhatsApp shows it.
+7. Under reduced motion the first still is shown and nothing moves. The text must never be covered, and it must work without a mouse.
+8. Check desktop and mobile, day and night, the full scroll, the keyboard, and that the chosen theme survives a reload. No em dashes, no filler, no invented facts.

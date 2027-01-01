@@ -1,0 +1,131 @@
+.page {
+    --paper: #fff;
+    --text: var(--ink);
+    --quiet: #5a5c6b;
+    min-height: 100svh;
+    background: var(--paper);
+    color: var(--text);
+    transition: background-color 700ms, color 700ms;
+}
+
+:global(html[data-theme='dark']) .page {
+    --paper: #10142e;
+    --text: #eceaf6;
+    --quiet: #a9abc9;
+}
+
+.page :focus-visible { outline-color: currentColor; }
+
+.nav {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 14px var(--edge);
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.0625rem;
+    font-weight: 500;
+}
+
+.nav > * { min-height: 44px; padding: 10px 0; }
+.nav a { text-decoration-color: transparent; }
+.nav a:hover { text-decoration-color: currentColor; }
+
+@media (hover: hover) {
+    .nav button:hover { text-decoration: underline 1px; text-underline-offset: 0.28em; }
+}
+
+.poem {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 var(--edge);
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    column-gap: clamp(24px, 6vw, 100px);
+}
+
+.window {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+}
+
+.window > div {
+    aspect-ratio: 4 / 5;
+    width: min(100%, 74svh);
+    mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+}
+
+.words { font-family: var(--serif); }
+
+.words header {
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.words h1 {
+    font-size: clamp(4.5rem, 1.5rem + 9vw, 10rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    animation: blow-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* The title comes in on the wind. */
+@keyframes blow-in {
+    from { opacity: 0; filter: blur(22px); letter-spacing: 0.14em; translate: 60px 0; }
+}
+
+.words header p {
+    margin-top: 18px;
+    color: var(--quiet);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+}
+
+.stanza {
+    min-height: 74svh;
+    font-size: clamp(1.25rem, 0.95rem + 1.35vw, 2.125rem);
+    line-height: 1.42;
+    letter-spacing: -0.008em;
+    white-space: pre-line;
+}
+
+.stanza:last-of-type { min-height: 0; }
+
+.words footer {
+    min-height: 46svh;
+    padding-top: 36px;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+}
+
+.words footer a { display: inline-block; padding: 10px 0; }
+
+@media (max-width: 719px) {
+    .poem { display: block; }
+
+    .window {
+        z-index: 1;
+        height: 52svh;
+        padding-top: 56px;
+        background: linear-gradient(var(--paper) 88%, transparent);
+    }
+
+    .window > div { width: auto; height: 100%; }
+    .words header { min-height: 0; padding: 12px 0 96px; }
+    .words h1 { font-size: 5rem; }
+    .stanza { min-height: 44svh; font-size: min(1.375rem, 4.6vw); }
+    /* Short enough that the last stanza stops below the window, not behind it. */
+    .words footer { min-height: 27svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page { transition: none; }
+    .words h1 { animation: none; }
+}

@@ -24,7 +24,7 @@ A curious builder who ships innovative products people can actually use.
 
 - Primary and secondary CTA: browse projects with equal weight across try NEBians, contact, GitHub / Retra, and socials — no single funnel gate.
 - The line a visitor remembers after 10 seconds: he is a cool person who builds innovative things.
-- Belief ladder: this is a real person → he builds useful products → NEBians / Retra / Prody prove it → I can try, follow, or reach out.
+- Belief ladder: this is a real person → he builds useful products → Glyph OCR / Kairos / Apex LLM prove it → I can try, follow, or reach out.
 - Proof on hand: NEBians live site (https://nebians.consica.com.np/), Play Store listing, Instagram (@the_nebians), app screenshots; Retra GitHub (https://github.com/prashantchataut/Retra); Prody as an active personal product.
 
 ## Brand Personality
@@ -40,7 +40,8 @@ Teen age-flex / gimmick portfolios (pronunciation roast games, birthday overlays
 - **Work and self first.** Projects and presence carry the page; age is never the story.
 - **Show, don’t tell.** Real product screenshots and shipping links beat slogans.
 - **Warm without gimmicks.** Personality through tone and craft, not interactive stunts or insults.
-- **Preserve what already works.** Keep the current typography and overall visual language unless a change clearly serves clarity.
+- **Minimal.** White page, black type, one blue sky at the top, a painted sunset at the bottom. Work is a plain list. Only Retra and NEBians have films, modelled in `art/scenes.py` and encoded by `art/film.py`. No blocks of colour behind projects. The poem section and the painted sunset footer stay as they are: Prashant likes them. Keep it clear of the Consica Labs site, which is white pages with dithered mountains, kites and Devanagari.
+- **Consica Labs stays out of the opening.** It is named where Glyph OCR is described.
 - **Careful by default.** Accessible contrast, reduced motion, and respectful copy are non-negotiable.
 
 ## Accessibility & Inclusion
