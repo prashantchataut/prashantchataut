@@ -40,7 +40,7 @@ Teen age-flex / gimmick portfolios (pronunciation roast games, birthday overlays
 - **Work and self first.** Projects and presence carry the page; age is never the story.
 - **Show, don’t tell.** Real product screenshots and shipping links beat slogans.
 - **Warm without gimmicks.** Personality through tone and craft, not interactive stunts or insults.
-- **Colour and movement.** After the sky, each project fills its own block of flat colour, with one object that moves the way the thing behaves: a letter leaves the mailbox, a page turns. New ones are modelled in `art/scenes.py` and encoded by `art/film.py`. Keep them clear of the Consica Labs site, which is white pages with dithered mountains, kites and Devanagari.
+- **Minimal.** White page, black type, one blue sky at the top, a painted sunset at the bottom. Work is a plain list. Only Retra and NEBians have films, modelled in `art/scenes.py` and encoded by `art/film.py`. No blocks of colour behind projects. The poem section and the painted sunset footer stay as they are: Prashant likes them. Keep it clear of the Consica Labs site, which is white pages with dithered mountains, kites and Devanagari.
 - **Consica Labs stays out of the opening.** It is named where Glyph OCR is described.
 - **Careful by default.** Accessible contrast, reduced motion, and respectful copy are non-negotiable.
 

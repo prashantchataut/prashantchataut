@@ -104,31 +104,9 @@ def cam(loc, to, lens=50, w=1400, h=1000):
     o.location = loc; o.rotation_euler = (Vector(to) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); S.camera = o
     S.render.resolution_x = w; S.render.resolution_y = h; S.render.resolution_percentage = 45 if draft else 100
 
-def terrain(n, size, f, m):
-    xs = np.linspace(-size / 2, size / 2, n)
-    v = [(x, y, f(x, y)) for y in xs for x in xs]
-    q = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(n - 1) for i in range(n - 1)]
-    me = bpy.data.meshes.new('t'); me.from_pydata(v, [], q); me.update()
-    o = bpy.data.objects.new('t', me); S.collection.objects.link(o); return done(o, m)
-
 def catcher(z=0, size=60):
     """A floor that only keeps the shadows, so the colour under them is the page's own."""
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z)); o = bpy.context.object; o.is_shadow_catcher = True; return o
-
-def letters(body, font, size, m, depth=0, bevel=0, space=1):
-    """One object per letter, centred on its own origin, paired with the x it belongs at."""
-    from PIL import ImageFont
-    f, measure = bpy.data.fonts.load(font), ImageFont.truetype(font, 1000)
-    found = []
-    for i, c in enumerate(body):
-        if c == ' ': continue
-        t = bpy.data.curves.new(c, 'FONT'); t.body = c; t.font = f; t.size = size; t.extrude = depth; t.bevel_depth = bevel; t.bevel_resolution = 3; t.resolution_u = 8
-        o = bpy.data.objects.new(c, t); S.collection.objects.link(o); t.materials.append(m)
-        bpy.context.view_layer.update(); half = o.dimensions.x / 2
-        t.offset_x = -half - min(v[0] for v in o.bound_box)
-        found.append((o, (measure.getlength(body[:i + 1]) - measure.getlength(c)) / 1000 * size * space + half))
-    end = measure.getlength(body) / 1000 * size * space
-    return [(o, x - end / 2) for o, x in found]
 
 def part(t, a, b): return min(1, max(0, (t - a) / (b - a)))
 def smooth(x): return x * x * x * (x * (6 * x - 15) + 10)
